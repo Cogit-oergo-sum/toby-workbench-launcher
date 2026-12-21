@@ -826,6 +826,7 @@
         activeSection: 'sec-critical',
         tocExpanded: false,
         tocLockUntil: 0,
+        tocTargetId: null,
         spyCleanup: null,
         itemsById: {},
         groupsExpanded: {},
@@ -1287,7 +1288,8 @@
       function scrollToSection(id, pushHash) {
         var target = document.getElementById(id)
         if (!target) return
-        state.tocLockUntil = Date.now() + 500
+        state.tocLockUntil = Date.now() + 800
+        state.tocTargetId = id
         updateActiveTocUi(id)
         state.tocExpanded = false
         var tocEl = document.getElementById('toc')
@@ -1304,11 +1306,36 @@
         var resolve = function () {
           if (Date.now() < state.tocLockUntil) return
           var threshold = window.innerWidth >= 960 ? 64 : 108
+          var docH = document.documentElement.scrollHeight
+          var winH = window.innerHeight
+          var atBottom = docH > winH + 4 && (window.scrollY + winH >= docH - 4)
           var current = null
-          for (var i = 0; i < ids.length; i += 1) {
-            var el = document.getElementById(ids[i])
-            if (!el) continue
-            if (el.getBoundingClientRect().top <= threshold + 12) current = ids[i]
+          if (atBottom) {
+            if (state.tocTargetId && ids.indexOf(state.tocTargetId) !== -1) {
+              var pinnedEl = document.getElementById(state.tocTargetId)
+              if (pinnedEl) {
+                var pr = pinnedEl.getBoundingClientRect()
+                if (pr.top < winH && pr.bottom > threshold) current = state.tocTargetId
+              }
+            }
+            if (!current) {
+              for (var j = ids.length - 1; j >= 0; j -= 1) {
+                var bottomEl = document.getElementById(ids[j])
+                if (!bottomEl) continue
+                var br = bottomEl.getBoundingClientRect()
+                if (br.top < winH && br.bottom > threshold) {
+                  current = ids[j]
+                  break
+                }
+              }
+            }
+          } else {
+            state.tocTargetId = null
+            for (var i = 0; i < ids.length; i += 1) {
+              var el = document.getElementById(ids[i])
+              if (!el) continue
+              if (el.getBoundingClientRect().top <= threshold + 12) current = ids[i]
+            }
           }
           if (!current) current = ids[0]
           if (current !== state.activeSection) updateActiveTocUi(current)
@@ -1586,6 +1613,7 @@
           scrollToSection(sectionId, false)
         } else if (h === '' && state.payload) {
           state.tocLockUntil = Date.now() + 500
+          state.tocTargetId = null
           updateActiveTocUi('sec-critical')
           window.scrollTo({ top: 0, behavior: 'auto' })
         }
