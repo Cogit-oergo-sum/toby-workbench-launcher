@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Toby 工作台</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#f2efe6;color:#25241f;font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+  iframe{border:0;width:100%;height:100%;display:block;background:#f2efe6}
+  #msg{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;background:#f2efe6;pointer-events:none}
+  #msg[hidden]{display:none}
+</style>
+</head>
+<body>
+<iframe id="wb" title="Toby 工作台" allow="clipboard-read; clipboard-write" referrerpolicy="no-referrer"></iframe>
+<div id="msg">正在打开工作台…</div>
+<script>
+(function () {
+  var match = location.hash.match(/[#&]k=([A-Za-z0-9_-]+)/);
+  var token = match && match[1];
+  var frame = document.getElementById('wb');
+  var msg = document.getElementById('msg');
+  if (!token) {
+    msg.textContent = '缺少访问口令，请从完整链接打开。';
+    return;
+  }
+  frame.addEventListener('load', function () { msg.hidden = true; });
+  frame.src = 'https://script.google.com/macros/s/AKfycbyF-ZP3gqtaTkF0V8XSmSxP6jLWURFn-kj-K7PFT_OoS4IMziF_YN4kSDvgA_OfHyM0ww/exec?k=' + encodeURIComponent(token);
+  setTimeout(function () { msg.hidden = true; }, 6000);
+})();
+</script>
+</body>
+</html>
