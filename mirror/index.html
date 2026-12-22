@@ -341,9 +341,11 @@
       function fmtTime(iso, withDate) {
         if (!iso) return ''
         var d = new Date(iso); if (Number.isNaN(d.getTime())) return ''
+        var tz = (state.payload && state.payload.timezone) || 'Asia/Singapore'
         try {
-          var parts = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Singapore', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d)
+          var parts = new Intl.DateTimeFormat('zh-CN', { timeZone: tz, month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d)
           var map = {}; parts.forEach(function (p) { map[p.type] = p.value })
+          if (map.hour === '24') map.hour = '00'
           return withDate ? (Number(map.month) + '/' + Number(map.day) + ' ' + map.hour + ':' + map.minute) : (map.hour + ':' + map.minute)
         } catch (e) { return '' }
       }
@@ -403,7 +405,7 @@
         var f = item.flight || {}
         return '<article class="flight-card"><div class="flight-top"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="code-pill">' + esc(text(f.number, 'FLIGHT')) + '</span><button type="button" class="card-btn" data-open-item="' + esc(item.id) + '">' + esc(item.title) + '</button>' + (item.groupTitle ? '<span class="grp-chip ' + grpCls(item.groupAccent) + '">' + esc(item.groupTitle) + '</span>' : '') + '</div><span class="countdown">' + esc(text(item.countdown && item.countdown.label, md(item.date))) + '</span></div>' +
           '<div class="flight-mid"><div class="route-row"><div><div class="iata">' + esc(text(f.fromCode, '—')) + '</div><div class="city">' + esc(text([f.fromCity, f.fromTerminal].filter(Boolean).join(' '))) + '</div></div><div class="route-line"><span class="route-track"></span><span>✈</span><span class="route-track"></span></div><div style="text-align:right"><div class="iata">' + esc(text(f.toCode, '—')) + '</div><div class="city">' + esc(text([f.toCity, f.toTerminal].filter(Boolean).join(' '))) + '</div></div></div>' +
-          '<div class="flight-kv"><div class="kv"><span class="kv__label">必须到机场</span><span class="kv__val kv__val--alert">' + esc(f.airportArriveBy ? fmtTime(f.airportArriveBy, true) : '未知') + '</span></div><div class="kv"><span class="kv__label">起飞</span><span class="kv__val">' + esc(f.departureAt ? fmtTime(f.departureAt, true) : '未知') + '</span></div><div class="kv"><span class="kv__label">动态</span><span class="kv__val">' + esc(text(f.statusLabel, '未知')) + '</span></div><div class="kv"><span class="kv__label">登机口/柜台</span><span class="kv__val">' + esc(text(f.gate, '未知') + ' · ' + text(f.checkInCounter, '未知')) + '</span></div></div></div>' + linkChips(item) + '</article>'
+          '<div class="flight-kv"><div class="kv"><span class="kv__label">必须到机场</span><span class="kv__val kv__val--alert">' + esc(text(f.airportArriveByDisplay, f.airportArriveBy ? fmtTime(f.airportArriveBy, true) : '未知')) + '</span></div><div class="kv"><span class="kv__label">起飞</span><span class="kv__val">' + esc(text(f.departureDisplay, f.departureAt ? fmtTime(f.departureAt, true) : '未知')) + '</span></div><div class="kv"><span class="kv__label">计划到达</span><span class="kv__val">' + esc(text(f.arrivalDisplay, f.arrivalAt ? fmtTime(f.arrivalAt, true) : '未知')) + '</span></div><div class="kv"><span class="kv__label">登机口/柜台</span><span class="kv__val">' + esc(text(f.gate, '未知') + ' · ' + text(f.checkInCounter, '未知')) + '</span></div></div></div>' + linkChips(item) + '</article>'
       }
       function renderCrit(item) {
         state.itemsById[item.id] = item
@@ -525,15 +527,17 @@
         var pcNav = state.view === 'panorama' ? '<nav class="pc-nav">' + navs.map(function (n) { return '<a href="#' + n.id + '" data-toc-id="' + n.id + '"' + (n.id === state.activeSection ? ' aria-current="location"' : '') + '>' + esc(n.short) + '</a>' }).join('') + '</nav>' : ''
         var mobileToc = state.view === 'panorama' ? '<nav id="toc" class="toc' + (state.tocExpanded ? ' is-expanded' : '') + '"><span id="tocCurrent" class="toc__current">' + esc(navs[0].short) + '</span><div class="toc__links">' + navs.map(function (n) { return '<a class="toc__link" href="#' + n.id + '" data-toc-id="' + n.id + '">' + esc(n.label) + '</a>' }).join('') + '</div><button type="button" class="toc__toggle" data-action="toggle-toc">' + (state.tocExpanded ? '▴' : '▾') + '</button></nav>' : ''
 
+        var tzInfo = data.timezoneInfo || null
+        var tzBadge = tzInfo ? ('<span class="tag' + (tzInfo.isTravel ? ' tag--dev' : '') + '" title="' + esc(text(tzInfo.windowNote, tzInfo.badge)) + '">' + esc(tzInfo.abbrev + ' · ' + (tzInfo.mode === 'manual' ? '手动' : '自动')) + '</span>') : ''
         app.innerHTML =
-          '<header class="topbar"><div class="brand"><span class="brand__mark" aria-hidden="true">T</span><span class="brand__name">Toby 工作台</span><span class="readonly">v4.4 · 只读镜像</span></div>' +
+          '<header class="topbar"><div class="brand"><span class="brand__mark" aria-hidden="true">T</span><span class="brand__name">Toby 工作台</span><span class="readonly">v4.5 · 只读镜像</span></div>' +
             '<div class="seg-nav"><button type="button" class="seg-btn" data-view="panorama" aria-selected="' + (state.view === 'panorama') + '">全景</button><button type="button" class="seg-btn" data-view="dev" aria-selected="' + (state.view === 'dev') + '">功能开发' + (dc.total ? '<span class="seg-count">' + dc.total + '</span>' : '') + '</button></div>' +
             pcNav +
-            '<div class="topbar__right"><span class="snap-time">更新 ' + esc(fmtTime(data.generatedAt, true) || '—') + '</span><button class="btn btn--icon" type="button" data-action="refresh" aria-label="刷新镜像数据">↻</button></div>' +
+            '<div class="topbar__right">' + tzBadge + '<span class="snap-time">更新 ' + esc((fmtTime(data.generatedAt, true) || '—') + (tzInfo && tzInfo.abbrev ? ' ' + tzInfo.abbrev : '')) + '</span><button class="btn btn--icon" type="button" data-action="refresh" aria-label="刷新镜像数据">↻</button></div>' +
           '</header>' + mobileToc +
           '<section class="hero"><div class="hero__left"><span class="hero__focus">FOCUS</span><p class="tagline">' + esc(text(data.tagline, 'BE PRO!')) + '</p></div><div class="hero__right"><div class="cat-legend"><span class="cat-pill cat-pill--schedule">日程</span><span class="cat-pill cat-pill--todo">待办</span><span class="cat-pill cat-pill--dev">功能开发</span></div><div class="year"><span class="n7-sub">今年还剩</span><span class="year__num">' + esc(ys.daysRemaining ?? '—') + '</span><span class="n7-sub">天</span><div class="progress"><span style="width:' + pct.toFixed(1) + '%"></span></div><span class="year__meta">' + esc((ys.year || '') + ' · 第 ' + (ys.dayOfYear || '—') + '/' + (ys.daysInYear || '—') + ' 天') + '</span></div></div></section>' +
           (state.view === 'dev' ? renderDevView(data) : renderPanorama(data)) +
-          '<footer class="footer"><span>只读镜像 · 加密投影自本机 DSH 工作台 v4.4 · 每 30 秒自动检查更新</span><span><button class="textbtn" type="button" data-action="forget">忘了这台设备</button></span></footer>'
+          '<footer class="footer"><span>只读镜像 · 加密投影自本机 DSH 工作台 v4.5 · 每 30 秒自动检查更新</span><span><button class="textbtn" type="button" data-action="forget">忘了这台设备</button></span></footer>'
 
         if (state.view === 'panorama') attachSpy(navs.map(function (n) { return n.id }))
         else cleanupSpy()
@@ -542,7 +546,9 @@
       function openItemDrawer(id) {
         var item = state.itemsById[id]; if (!item) return
         var c = catOf(item)
-        drawerEl.innerHTML = '<div class="drawer-panel"><div class="drawer-head"><button type="button" class="btn" data-close-drawer>← 返回</button><button type="button" class="btn btn--ghost" data-close-drawer>×</button></div><div class="drawer-body"><div class="flags"><span class="cat-pill cat-pill--' + c + '">' + catLabel(c) + '</span>' + (item.groupTitle ? '<span class="grp-chip ' + grpCls(item.groupAccent) + '">' + esc(item.groupTitle) + '</span>' : '') + (item.completed ? '<span class="tag tag--done">✓ ' + esc(compLabel(item)) + '</span>' : '') + '</div><h3 class="drawer-title">' + esc(item.title) + '</h3><div class="card-meta"><span>' + esc(item.date + (item.timeLabel ? ' ' + item.timeLabel : ' · 全天')) + '</span></div>' +
+        var f = item.flight
+        var flightHtml = f ? '<div class="card"><div class="kv"><span class="kv__label">航班号/航司</span><span class="kv__val">' + esc(text(f.number, '未知') + ' · ' + text(f.airline, '未知')) + '</span></div><div class="kv"><span class="kv__label">必须到机场</span><span class="kv__val kv__val--alert">' + esc(text(f.airportArriveByDisplay, f.airportArriveBy ? fmtTime(f.airportArriveBy, true) : '未知')) + '</span></div><div class="kv"><span class="kv__label">起飞</span><span class="kv__val">' + esc(text(f.departureDisplay, f.departureAt ? fmtTime(f.departureAt, true) : '未知')) + '</span></div><div class="kv"><span class="kv__label">计划到达</span><span class="kv__val">' + esc(text(f.arrivalDisplay, f.arrivalAt ? fmtTime(f.arrivalAt, true) : '未知')) + '</span></div><div class="kv"><span class="kv__label">动态</span><span class="kv__val">' + esc(text(f.statusLabel, '未知')) + '</span></div></div>' : ''
+        drawerEl.innerHTML = '<div class="drawer-panel"><div class="drawer-head"><button type="button" class="btn" data-close-drawer>← 返回</button><button type="button" class="btn btn--ghost" data-close-drawer>×</button></div><div class="drawer-body"><div class="flags"><span class="cat-pill cat-pill--' + c + '">' + catLabel(c) + '</span>' + (item.groupTitle ? '<span class="grp-chip ' + grpCls(item.groupAccent) + '">' + esc(item.groupTitle) + '</span>' : '') + (item.completed ? '<span class="tag tag--done">✓ ' + esc(compLabel(item)) + '</span>' : '') + '</div><h3 class="drawer-title">' + esc(item.title) + '</h3><div class="card-meta"><span>' + esc(item.date + (item.timeLabel ? ' ' + item.timeLabel : ' · 全天')) + '</span></div>' + flightHtml +
           (arr(item.notes).length ? '<div><div class="drawer-sec-title">备注</div><ul>' + item.notes.map(function (n) { return '<li>' + esc(n) + '</li>' }).join('') + '</ul></div>' : '') +
           (item.detail ? '<div><div class="drawer-sec-title">详情</div><pre class="drawer-pre">' + esc(item.detail) + '</pre></div>' : '') +
           linkChips(item) + '<div class="n7-sub">来源：' + esc(text(item.source, '未知')) + '</div></div></div>'
