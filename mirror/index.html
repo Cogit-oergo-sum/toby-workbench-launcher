@@ -528,16 +528,17 @@
         var mobileToc = state.view === 'panorama' ? '<nav id="toc" class="toc' + (state.tocExpanded ? ' is-expanded' : '') + '"><span id="tocCurrent" class="toc__current">' + esc(navs[0].short) + '</span><div class="toc__links">' + navs.map(function (n) { return '<a class="toc__link" href="#' + n.id + '" data-toc-id="' + n.id + '">' + esc(n.label) + '</a>' }).join('') + '</div><button type="button" class="toc__toggle" data-action="toggle-toc">' + (state.tocExpanded ? '▴' : '▾') + '</button></nav>' : ''
 
         var tzInfo = data.timezoneInfo || null
-        var tzBadge = tzInfo ? ('<span class="tag' + (tzInfo.isTravel ? ' tag--dev' : '') + '" title="' + esc(text(tzInfo.windowNote, tzInfo.badge)) + '">' + esc(tzInfo.abbrev + ' · ' + (tzInfo.mode === 'manual' ? '手动' : '自动')) + '</span>') : ''
+        var tzBadge = tzInfo ? ('<span class="tag' + (tzInfo.isTravel ? ' tag--dev' : '') + '" title="' + esc(text(tzInfo.windowNote, tzInfo.badge)) + '">' + esc(tzInfo.abbrev + ' · ' + (tzInfo.mode === 'manual' ? '手动' : '默认')) + '</span>') : ''
+        var tzSuggest = (tzInfo && tzInfo.suggestedSwitch) ? ('<div class="card" style="margin-top:6px;padding:6px 10px;border-color:var(--cat-schedule);background:var(--cat-schedule-soft);font-size:11px;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap" role="status"><span>' + esc(tzInfo.suggestedSwitch.prompt) + '</span><span class="tag tag--schedule">微信确认后切换</span></div>') : ''
         app.innerHTML =
-          '<header class="topbar"><div class="brand"><span class="brand__mark" aria-hidden="true">T</span><span class="brand__name">Toby 工作台</span><span class="readonly">v4.5 · 只读镜像</span></div>' +
+          '<header class="topbar"><div class="brand"><span class="brand__mark" aria-hidden="true">T</span><span class="brand__name">Toby 工作台</span><span class="readonly">v4.5.1 · 只读镜像</span></div>' +
             '<div class="seg-nav"><button type="button" class="seg-btn" data-view="panorama" aria-selected="' + (state.view === 'panorama') + '">全景</button><button type="button" class="seg-btn" data-view="dev" aria-selected="' + (state.view === 'dev') + '">功能开发' + (dc.total ? '<span class="seg-count">' + dc.total + '</span>' : '') + '</button></div>' +
             pcNav +
             '<div class="topbar__right">' + tzBadge + '<span class="snap-time">更新 ' + esc((fmtTime(data.generatedAt, true) || '—') + (tzInfo && tzInfo.abbrev ? ' ' + tzInfo.abbrev : '')) + '</span><button class="btn btn--icon" type="button" data-action="refresh" aria-label="刷新镜像数据">↻</button></div>' +
-          '</header>' + mobileToc +
+          '</header>' + tzSuggest + mobileToc +
           '<section class="hero"><div class="hero__left"><span class="hero__focus">FOCUS</span><p class="tagline">' + esc(text(data.tagline, 'BE PRO!')) + '</p></div><div class="hero__right"><div class="cat-legend"><span class="cat-pill cat-pill--schedule">日程</span><span class="cat-pill cat-pill--todo">待办</span><span class="cat-pill cat-pill--dev">功能开发</span></div><div class="year"><span class="n7-sub">今年还剩</span><span class="year__num">' + esc(ys.daysRemaining ?? '—') + '</span><span class="n7-sub">天</span><div class="progress"><span style="width:' + pct.toFixed(1) + '%"></span></div><span class="year__meta">' + esc((ys.year || '') + ' · 第 ' + (ys.dayOfYear || '—') + '/' + (ys.daysInYear || '—') + ' 天') + '</span></div></div></section>' +
           (state.view === 'dev' ? renderDevView(data) : renderPanorama(data)) +
-          '<footer class="footer"><span>只读镜像 · 加密投影自本机 DSH 工作台 v4.5 · 每 30 秒自动检查更新</span><span><button class="textbtn" type="button" data-action="forget">忘了这台设备</button></span></footer>'
+          '<footer class="footer"><span>只读镜像 · 加密投影自本机 DSH 工作台 v4.5.1 · 每 30 秒自动检查更新</span><span><button class="textbtn" type="button" data-action="forget">忘了这台设备</button></span></footer>'
 
         if (state.view === 'panorama') attachSpy(navs.map(function (n) { return n.id }))
         else cleanupSpy()
