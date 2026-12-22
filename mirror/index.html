@@ -11,783 +11,232 @@
   <title>Toby 工作台 · 只读镜像</title>
   <style>
     :root {
-      --bg: #f6f5f2;
-      --card: #ffffff;
-      --layer2: #eeece7;
-      --ink: #1b1e21;
-      --muted: #5d646b;
-      --soft: #7b8187;
-      --line: rgba(28, 30, 33, 0.10);
-      --line-strong: rgba(28, 30, 33, 0.18);
-      --accent: #1f5c63;
-      --accent-soft: rgba(31, 92, 99, 0.11);
-      --critical: #b5472a;
-      --critical-soft: rgba(181, 71, 42, 0.10);
-      --critical-line: rgba(181, 71, 42, 0.34);
-      --important: #9a6700;
-      --important-soft: rgba(154, 103, 0, 0.10);
-      --done: #226c4c;
-      --done-soft: rgba(34, 108, 76, 0.10);
-      --rose: #9e4b64;
-      --rose-soft: rgba(158, 75, 100, 0.10);
+      --bg: #f6f5f2; --card: #ffffff; --layer2: #eeece7;
+      --ink: #1b1e21; --muted: #5d646b; --soft: #7b8187;
+      --line: rgba(28, 30, 33, 0.10); --line-strong: rgba(28, 30, 33, 0.18);
+      --accent: #1f5c63; --accent-soft: rgba(31, 92, 99, 0.11);
+      --cat-schedule: #1f5c63; --cat-schedule-soft: rgba(31, 92, 99, 0.11);
+      --cat-todo: #b85d19; --cat-todo-soft: rgba(184, 93, 25, 0.11);
+      --cat-dev: #5b47b0; --cat-dev-soft: rgba(91, 71, 176, 0.11);
+      --grp-teal: #0e7490; --grp-teal-soft: rgba(14, 116, 144, 0.12);
+      --grp-coral: #c2410c; --grp-coral-soft: rgba(194, 65, 12, 0.11);
+      --grp-forest: #15803d; --grp-forest-soft: rgba(21, 128, 61, 0.11);
+      --grp-amber: #a16207; --grp-amber-soft: rgba(161, 98, 7, 0.12);
+      --grp-plum: #7e22ce; --grp-plum-soft: rgba(126, 34, 206, 0.11);
+      --critical: #b5472a; --critical-soft: rgba(181, 71, 42, 0.10); --critical-line: rgba(181, 71, 42, 0.34);
+      --important: #9a6700; --important-soft: rgba(154, 103, 0, 0.10);
+      --done: #226c4c; --done-soft: rgba(34, 108, 76, 0.10);
+      --rose: #9e4b64; --rose-soft: rgba(158, 75, 100, 0.10);
       --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       --radius: 12px;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; background: var(--bg); overflow-x: hidden; }
-    body {
-      margin: 0;
-      min-height: 100svh;
-      overflow-x: hidden;
-      background: var(--bg);
-      color: var(--ink);
-      font: 13px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
+    body { margin: 0; min-height: 100svh; overflow-x: hidden; background: var(--bg); color: var(--ink); font: 13px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; }
     button, input { font: inherit; }
     button { -webkit-tap-highlight-color: transparent; }
     a { color: inherit; }
     [hidden] { display: none !important; }
 
     /* Passphrase Gate */
-    .gate {
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      padding: calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
-    }
-    .gate__card {
-      width: min(400px, 100%);
-      padding: 26px 22px 20px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: var(--card);
-      box-shadow: 0 20px 50px -30px rgba(24, 30, 34, 0.25);
-    }
-    .gate__mark {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 14px;
-      border-radius: 11px;
-      background: var(--ink);
-      color: #f6f5f2;
-      font: 800 20px/1 Georgia, "Songti SC", serif;
-    }
-    .eyebrow {
-      margin: 0;
-      color: var(--soft);
-      font-size: 10px;
-      font-weight: 650;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
+    .gate { min-height: 100svh; display: grid; place-items: center; padding: calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)); }
+    .gate__card { width: min(400px, 100%); padding: 26px 22px 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: 0 20px 50px -30px rgba(24, 30, 34, 0.25); }
+    .gate__mark { width: 38px; height: 38px; display: grid; place-items: center; margin-bottom: 14px; border-radius: 11px; background: var(--ink); color: #f6f5f2; font: 800 20px/1 Georgia, "Songti SC", serif; }
+    .eyebrow { margin: 0; color: var(--soft); font-size: 10px; font-weight: 650; letter-spacing: 0.12em; text-transform: uppercase; }
     .gate h1 { margin: 5px 0 6px; font-size: 22px; line-height: 1.2; letter-spacing: -0.025em; }
     .gate__lede { margin: 0 0 18px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
     .gate label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 11.5px; }
-    .gate input {
-      width: 100%;
-      min-height: 44px;
-      padding: 10px 12px;
-      border: 1px solid var(--line-strong);
-      border-radius: 10px;
-      background: #fff;
-      color: var(--ink);
-      font-size: 15px;
-      outline: none;
-      -webkit-appearance: none;
-    }
+    .gate input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: #fff; color: var(--ink); font-size: 15px; outline: none; -webkit-appearance: none; }
     .gate input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-    .gate button {
-      width: 100%;
-      min-height: 44px;
-      margin-top: 10px;
-      border: 0;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 13.5px;
-      font-weight: 650;
-      cursor: pointer;
-    }
+    .gate button { width: 100%; min-height: 44px; margin-top: 10px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font-size: 13.5px; font-weight: 650; cursor: pointer; }
     .gate button:disabled { opacity: 0.55; cursor: default; }
     .gate__msg { min-height: 20px; margin: 9px 0 0; color: var(--muted); font-size: 12px; }
     .gate__msg[data-kind="error"] { color: var(--critical); }
-    .gate__fine {
-      margin: 12px 0 0;
-      padding-top: 12px;
-      border-top: 1px dashed var(--line);
-      color: var(--soft);
-      font-size: 11px;
-      line-height: 1.6;
-    }
-    .gate__back { display: inline-block; margin-top: 10px; color: var(--soft); font-size: 11px; text-decoration: none; }
-    .gate__back:hover { color: var(--accent); text-decoration: underline; }
+    .gate__fine { margin: 12px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); color: var(--soft); font-size: 11px; line-height: 1.6; }
 
-    /* Shared Mirror Shell */
-    .app {
-      width: 100%;
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 0 12px calc(18px + env(safe-area-inset-bottom));
-    }
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 22;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 12px;
-      margin: 0 -12px;
-      padding: calc(7px + env(safe-area-inset-top)) 12px 7px;
-      background: rgba(246, 245, 242, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
+    /* App Shell */
+    .app { width: 100%; max-width: 1380px; margin: 0 auto; padding: 0 12px calc(18px + env(safe-area-inset-bottom)); }
+    .topbar { position: sticky; top: 0; z-index: 22; display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; margin: 0 -12px; padding: calc(6px + env(safe-area-inset-top)) 12px 6px; background: rgba(246, 245, 242, 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 7px; min-width: 0; }
-    .brand__mark {
-      width: 24px;
-      height: 24px;
-      display: grid;
-      flex: none;
-      place-items: center;
-      border-radius: 7px;
-      background: var(--ink);
-      color: #f6f5f2;
-      font: 800 13px/1 Georgia, "Songti SC", serif;
-    }
-    .brand__name { font-size: 14px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
-    .readonly {
-      display: inline-flex;
-      align-items: center;
-      height: 18px;
-      padding: 0 7px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 10px;
-      font-weight: 650;
-      white-space: nowrap;
-    }
-    .pc-nav { display: none; align-items: center; gap: 2px; min-width: 0; }
-    .pc-nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 11px;
-      font-weight: 500;
-      padding: 3px 7px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-    .pc-nav a:hover { color: var(--ink); background: var(--layer2); }
+    .brand__mark { width: 24px; height: 24px; display: grid; flex: none; place-items: center; border-radius: 7px; background: var(--ink); color: #f6f5f2; font: 800 13px/1 Georgia, "Songti SC", serif; }
+    .brand__name { font-size: 14px; font-weight: 700; white-space: nowrap; }
+    .readonly { display: inline-flex; align-items: center; height: 18px; padding: 0 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 10px; font-weight: 650; white-space: nowrap; }
+    .seg-nav { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 8px; background: var(--layer2); border: 1px solid var(--line); }
+    .seg-btn { appearance: none; border: 0; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 550; padding: 4px 9px; border-radius: 6px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+    .seg-btn[aria-selected="true"] { background: var(--card); color: var(--ink); font-weight: 650; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+    .seg-count { font-size: 9.5px; padding: 0 4px; border-radius: 999px; background: var(--cat-dev-soft); color: var(--cat-dev); font-weight: 700; }
+    .pc-nav { display: none; align-items: center; gap: 2px; }
+    .pc-nav a { color: var(--muted); text-decoration: none; font-size: 11px; font-weight: 500; padding: 3px 6px; border-radius: 6px; white-space: nowrap; }
     .pc-nav a[aria-current="location"] { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
-    .topbar__right { display: flex; align-items: center; gap: 6px; flex: none; }
-    .snap-time { font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; display: none; }
-    .btn {
-      appearance: none;
-      height: 26px;
-      padding: 0 9px;
-      border-radius: 7px;
-      border: 1px solid var(--line-strong);
-      background: var(--card);
-      color: var(--ink);
-      font-size: 11.5px;
-      font-weight: 550;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn:hover:not(:disabled) { background: var(--layer2); }
-    .btn:disabled { opacity: 0.55; cursor: default; }
+    .topbar__right { display: flex; align-items: center; gap: 6px; }
+    .snap-time { font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; display: none; }
+    .btn { appearance: none; height: 26px; padding: 0 9px; border-radius: 7px; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); font-size: 11.5px; font-weight: 550; cursor: pointer; white-space: nowrap; }
+    .btn--sm { height: 22px; padding: 0 7px; font-size: 10.5px; }
+    .btn--dev { color: var(--cat-dev); background: var(--cat-dev-soft); border-color: rgba(91, 71, 176, 0.30); }
     .btn--ghost { background: transparent; border-color: var(--line); color: var(--muted); }
     .btn--icon { width: 28px; height: 28px; padding: 0; display: grid; place-items: center; border-radius: 8px; font-size: 14px; }
     .btn--icon.is-spinning { animation: spin 0.9s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Mobile Sticky & Expandable TOC */
-    .toc {
-      position: sticky;
-      top: calc(43px + env(safe-area-inset-top));
-      z-index: 19;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin: 0 -12px;
-      padding: 5px 12px;
-      background: rgba(246, 245, 242, 0.95);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-    .toc__current {
-      flex: none;
-      font-size: 10.5px;
-      font-weight: 650;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .toc__links {
-      flex: 1 1 auto;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      min-width: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .toc__links::-webkit-scrollbar { display: none; }
-    .toc__link {
-      flex: none;
-      display: inline-flex;
-      align-items: center;
-      height: 23px;
-      padding: 0 8px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 500;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .toc__link[aria-current="location"] {
-      color: #fff;
-      background: var(--accent);
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-    .toc__toggle {
-      flex: none;
-      width: 24px;
-      height: 24px;
-      padding: 0;
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      background: var(--card);
-      color: var(--muted);
-      font-size: 11px;
-      cursor: pointer;
-    }
+    .toc { position: sticky; top: calc(43px + env(safe-area-inset-top)); z-index: 19; display: flex; align-items: center; gap: 6px; margin: 0 -12px; padding: 5px 12px; background: rgba(246, 245, 242, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .toc__current { flex: none; font-size: 10.5px; font-weight: 650; color: var(--accent); background: var(--accent-soft); padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+    .toc__links { flex: 1 1 auto; display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .toc__link { flex: none; display: inline-flex; align-items: center; height: 23px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font-size: 11px; text-decoration: none; white-space: nowrap; }
+    .toc__link[aria-current="location"] { color: #fff; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+    .toc__toggle { flex: none; width: 24px; height: 24px; border: 1px solid var(--line); border-radius: 7px; background: var(--card); color: var(--muted); font-size: 11px; cursor: pointer; }
     .toc.is-expanded { flex-wrap: wrap; }
     .toc.is-expanded .toc__links { order: 3; flex: 1 1 100%; flex-wrap: wrap; overflow-x: visible; padding-top: 2px; }
     .toc.is-expanded .toc__toggle { margin-left: auto; }
-
     .sec-anchor { scroll-margin-top: 90px; }
 
-    /* Hero */
-    .hero {
-      margin-top: 8px;
-      padding: 8px 12px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--card);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .hero { margin-top: 7px; padding: 7px 11px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
     .hero__left { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
     .hero__focus { font-size: 9.5px; letter-spacing: 0.08em; color: var(--soft); font-weight: 650; }
-    .tagline {
-      margin: 0;
-      font-size: 19px;
-      line-height: 1.15;
-      font-weight: 760;
-      letter-spacing: -0.02em;
-      overflow-wrap: anywhere;
-    }
-    .tagline--long { font-size: 15px; }
-    .year { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .year__main { display: flex; align-items: baseline; gap: 3px; white-space: nowrap; }
-    .year__prefix { font-size: 11px; color: var(--muted); }
-    .year__num { font-size: 21px; line-height: 1; font-weight: 780; color: var(--accent); font-variant-numeric: tabular-nums; }
-    .year__unit { font-size: 11px; color: var(--muted); font-weight: 600; }
-    .progress { width: 88px; height: 4px; border-radius: 999px; background: var(--layer2); overflow: hidden; flex: none; }
-    .progress > span { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
-    .year__meta { font-size: 10.5px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tagline { margin: 0; font-size: 18px; line-height: 1.15; font-weight: 760; }
+    .hero__right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .cat-legend { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .cat-pill { display: inline-flex; align-items: center; gap: 3px; height: 18px; padding: 0 6px; border-radius: 999px; font-size: 10px; font-weight: 650; white-space: nowrap; }
+    .cat-pill--schedule { background: var(--cat-schedule-soft); color: var(--cat-schedule); }
+    .cat-pill--todo { background: var(--cat-todo-soft); color: var(--cat-todo); }
+    .cat-pill--dev { background: var(--cat-dev-soft); color: var(--cat-dev); }
+    .grp-chip { display: inline-flex; align-items: center; height: 16px; padding: 0 5px; border-radius: 4px; font-size: 9.5px; font-weight: 650; white-space: nowrap; }
+    .grp-chip--teal { background: var(--grp-teal-soft); color: var(--grp-teal); }
+    .grp-chip--coral { background: var(--grp-coral-soft); color: var(--grp-coral); }
+    .grp-chip--forest { background: var(--grp-forest-soft); color: var(--grp-forest); }
+    .grp-chip--amber { background: var(--grp-amber-soft); color: var(--grp-amber); }
+    .grp-chip--plum { background: var(--grp-plum-soft); color: var(--grp-plum); }
+    .year { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .year__num { font-size: 19px; font-weight: 780; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .progress { width: 72px; height: 4px; border-radius: 999px; background: var(--layer2); overflow: hidden; }
+    .progress > span { display: block; height: 100%; background: var(--accent); }
+    .year__meta { font-size: 10px; color: var(--soft); font-variant-numeric: tabular-nums; }
 
-    .warning {
-      margin-top: 8px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid rgba(154, 103, 0, 0.25);
-      background: var(--important-soft);
-      color: var(--important);
-      font-size: 11px;
-    }
-
-    /* Bento Grid Containers */
-    .bento-top, .bento-bottom {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 9px;
-      margin-top: 9px;
-      align-items: start;
-    }
-    .side-stack { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
-    .section { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-    .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; min-height: 18px; }
-    .sec-title-group { display: flex; align-items: baseline; gap: 6px; }
-    .sec-head h2 { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: -0.01em; }
+    .pano-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 8px; align-items: start; }
+    .pano-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .section { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 5px 8px; flex-wrap: wrap; min-height: 18px; }
+    .sec-title-group { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .sec-head h2 { margin: 0; font-size: 12.5px; font-weight: 720; }
     .sec-sub { font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card { padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 
-    .card {
-      padding: 9px 11px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--card);
-      min-width: 0;
-    }
-
-    /* Critical Cards */
-    .crit-stack { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
-    .crit-subgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }
-    .flight-card {
-      padding: 9px 11px;
-      border: 1px solid var(--critical-line);
-      border-left: 3.5px solid var(--critical);
-      border-radius: var(--radius);
-      background: var(--card);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 0;
-    }
-    .flight-card--done {
-      border-color: rgba(34, 108, 76, 0.32);
-      border-left-color: var(--done);
-      background: var(--done-soft);
-    }
-    .flight-card--done .card-btn { color: var(--muted); text-decoration: line-through; }
+    .crit-stack { display: flex; flex-direction: column; gap: 5px; }
+    .crit-subgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; }
+    .flight-card { padding: 6px 9px; border: 1px solid var(--critical-line); border-left: 3.5px solid var(--critical); border-radius: 10px; background: var(--bg); display: flex; flex-direction: column; gap: 4px; }
     .flight-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-    .flight-id-row { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap; }
-    .code-pill {
-      display: inline-flex;
-      align-items: center;
-      height: 19px;
-      padding: 0 6px;
-      border-radius: 5px;
-      background: var(--critical-soft);
-      color: var(--critical);
-      font: 700 10.5px/1 var(--mono);
-    }
-    .countdown {
-      display: inline-flex;
-      align-items: center;
-      height: 19px;
-      padding: 0 7px;
-      border-radius: 999px;
-      background: var(--critical-soft);
-      color: var(--critical);
-      font-size: 10.5px;
-      font-weight: 650;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
+    .code-pill { display: inline-flex; align-items: center; height: 17px; padding: 0 5px; border-radius: 5px; background: var(--critical-soft); color: var(--critical); font: 700 10px/1 var(--mono); }
+    .countdown { display: inline-flex; align-items: center; height: 17px; padding: 0 6px; border-radius: 999px; background: var(--critical-soft); color: var(--critical); font-size: 9.5px; font-weight: 650; white-space: nowrap; }
     .countdown--teal { background: var(--accent-soft); color: var(--accent); }
-    .flight-mid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; align-items: center; }
-    .route-row { display: grid; grid-template-columns: auto minmax(20px, 1fr) auto; align-items: center; gap: 8px; }
-    .airport { display: flex; flex-direction: column; min-width: 0; }
-    .airport--end { text-align: right; align-items: flex-end; }
-    .iata { font: 780 18px/1.05 var(--mono); letter-spacing: 0.02em; }
-    .city { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
-    .route-line { display: flex; align-items: center; gap: 4px; }
-    .route-track { flex: 1 1 auto; height: 1px; border-top: 1.5px dashed var(--line-strong); }
-    .route-plane { font-size: 12px; color: var(--critical); }
-    .flight-kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 8px; padding-top: 6px; border-top: 1px solid var(--line); }
-    .kv { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-    .kv__label { font-size: 9.5px; color: var(--soft); }
-    .kv__val { font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; line-height: 1.25; }
+    .flight-mid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; align-items: center; }
+    .route-row { display: grid; grid-template-columns: auto minmax(20px, 1fr) auto; align-items: center; gap: 6px; }
+    .iata { font: 780 15px/1.05 var(--mono); }
+    .city { font-size: 9.5px; color: var(--muted); }
+    .route-line { display: flex; align-items: center; gap: 3px; }
+    .route-track { flex: 1 1 auto; border-top: 1.5px dashed var(--line-strong); }
+    .flight-kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 6px; }
+    .kv { display: flex; flex-direction: column; min-width: 0; }
+    .kv__label { font-size: 9px; color: var(--soft); }
+    .kv__val { font-size: 10.5px; font-weight: 600; overflow-wrap: anywhere; }
     .kv__val--alert { color: var(--critical); font-weight: 700; }
-    .kv__val--muted { color: var(--muted); font-weight: 500; }
-
-    .crit-card {
-      padding: 8px 10px;
-      border: 1px solid var(--line);
-      border-left: 3px solid var(--critical);
-      border-radius: 11px;
-      background: var(--card);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
-    .crit-card--hike { border-left-color: var(--accent); }
-    .crit-card--done {
-      border-color: rgba(34, 108, 76, 0.30);
-      border-left-color: var(--done);
-      background: var(--done-soft);
-    }
+    .crit-card { padding: 5px 7px; border: 1px solid var(--line); border-left: 3px solid var(--cat-schedule); border-radius: 9px; background: var(--bg); display: flex; flex-direction: column; gap: 2px; }
+    .crit-card--done { border-left-color: var(--done); background: var(--done-soft); }
     .crit-card--done .card-btn { color: var(--muted); text-decoration: line-through; }
-    .crit-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 5px; flex-wrap: wrap; }
-    .card-btn {
-      appearance: none;
-      border: 0;
-      padding: 0;
-      background: transparent;
-      color: var(--ink);
-      font-size: 12.5px;
-      font-weight: 680;
-      line-height: 1.3;
-      text-align: left;
-      cursor: pointer;
-      overflow-wrap: anywhere;
-    }
+    .crit-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+    .card-btn { appearance: none; border: 0; padding: 0; background: transparent; color: var(--ink); font-size: 11px; font-weight: 660; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
     .card-btn:hover { color: var(--accent); text-decoration: underline; }
-    .card-meta { display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .card-note {
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.35;
-      overflow-wrap: anywhere;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .gpx-box {
-      padding: 4px 7px;
-      border-radius: 7px;
-      border: 1px dashed var(--line-strong);
-      background: var(--bg);
-      color: var(--muted);
-      font-size: 10.5px;
-      line-height: 1.35;
-    }
-    .gpx-box--ready { border-style: solid; border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .card-meta { font-size: 9.5px; color: var(--muted); display: flex; gap: 5px; flex-wrap: wrap; }
 
-    .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      height: 21px;
-      padding: 0 7px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 10.5px;
-      font-weight: 550;
-      text-decoration: none;
-      white-space: nowrap;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .chip:hover { text-decoration: underline; }
-    .chip--local { background: var(--layer2); color: var(--muted); border: 1px dashed var(--line-strong); }
-    .chip__meta { font-size: 9.5px; color: var(--soft); }
-
-    /* Todos (read-only) */
-    .todos { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
-    .todo {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      padding: 7px 9px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      background: var(--bg);
-      min-width: 0;
-    }
-    .todo.is-done { background: var(--done-soft); border-color: rgba(34, 108, 76, 0.24); }
-    .todo--crit { border-left: 3px solid var(--critical); }
-    .todo__box {
-      flex: none;
-      width: 18px;
-      height: 18px;
-      margin-top: 1px;
-      display: grid;
-      place-items: center;
-      border: 1.5px solid var(--line-strong);
-      border-radius: 5px;
-      background: var(--card);
-      color: transparent;
-      font-size: 11px;
-      font-weight: 800;
-    }
+    .todos { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .todo { display: flex; align-items: flex-start; gap: 6px; padding: 4px 7px; border: 1px solid var(--line); border-left: 3px solid var(--cat-todo); border-radius: 8px; background: var(--bg); }
+    .todo.is-done { background: var(--done-soft); border-left-color: var(--done); }
+    .todo__box { flex: none; width: 16px; height: 16px; margin-top: 1px; display: grid; place-items: center; border: 1.5px solid var(--line-strong); border-radius: 4px; background: var(--card); color: transparent; font-size: 10px; font-weight: 800; }
     .todo.is-done .todo__box { background: var(--done); border-color: var(--done); color: #fff; }
-    .todo__body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-    .todo__head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 6px; flex-wrap: wrap; }
-    .todo__title { font-size: 12.5px; font-weight: 630; line-height: 1.3; overflow-wrap: anywhere; }
+    .todo__body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .todo__head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+    .todo__title { font-size: 11.5px; font-weight: 620; overflow-wrap: anywhere; }
     .todo.is-done .todo__title { color: var(--muted); text-decoration: line-through; }
-    .todo__note {
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.35;
-      overflow-wrap: anywhere;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .todo__flags { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      height: 17px;
-      padding: 0 5px;
-      border-radius: 999px;
-      background: var(--layer2);
-      color: var(--muted);
-      font-size: 9.5px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .tag--crit { background: var(--critical-soft); color: var(--critical); }
-    .tag--warn { background: var(--important-soft); color: var(--important); }
+    .todo__note { font-size: 10px; color: var(--muted); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .flags { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+    .tag { display: inline-flex; align-items: center; height: 16px; padding: 0 5px; border-radius: 999px; background: var(--layer2); color: var(--muted); font-size: 9.5px; font-weight: 600; white-space: nowrap; }
     .tag--done { background: var(--done-soft); color: var(--done); }
-    .tag--xs { height: 15px; padding: 0 5px; font-size: 9.5px; }
-    .tag--teal { background: var(--accent-soft); color: var(--accent); }
+    .tag--time { background: var(--cat-todo-soft); color: var(--cat-todo); font-family: var(--mono); font-weight: 700; }
+    .tag--dev { background: var(--cat-dev-soft); color: var(--cat-dev); }
+    .tag--warn { background: var(--important-soft); color: var(--important); }
+    .tag--crit { background: var(--critical-soft); color: var(--critical); }
     .tag--rose { background: var(--rose-soft); color: var(--rose); }
 
-    /* Group */
-    .group-card { border-top: 2.5px solid var(--accent); display: flex; flex-direction: column; gap: 6px; }
-    .group-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-    .group-title { margin: 0; font-size: 13.5px; font-weight: 700; line-height: 1.25; }
-    .group-sub { font-size: 10.5px; color: var(--muted); line-height: 1.3; margin-top: 1px; }
-    .next-highlight {
-      padding: 5px 8px;
-      border-radius: 8px;
-      background: var(--accent-soft);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .milestone-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
-    .milestone-row {
-      display: grid;
-      grid-template-columns: 58px minmax(0, 1fr);
-      gap: 4px 6px;
-      align-items: baseline;
-      padding: 3px 6px;
-      border-radius: 7px;
-      background: var(--bg);
-    }
-    .milestone-date { font: 500 10px/1.3 var(--mono); color: var(--muted); white-space: nowrap; }
-    .milestone-btn { font-size: 11.5px; font-weight: 560; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .milestone-btn--done { color: var(--muted); text-decoration: line-through; }
-
-    .dot { display: inline-block; width: 6px; height: 6px; border-radius: 999px; flex: none; margin-right: 4px; background: var(--soft); }
-    .dot--critical { background: var(--critical); }
-    .dot--important { background: var(--important); }
-    .dot--trip { background: var(--accent); }
-    .dot--date { background: var(--rose); }
+    .dot { display: inline-block; width: 6px; height: 6px; border-radius: 999px; flex: none; background: var(--soft); }
+    .dot--schedule { background: var(--cat-schedule); }
+    .dot--todo { background: var(--cat-todo); }
+    .dot--dev { background: var(--cat-dev); }
     .dot--done { background: var(--done); }
 
-    /* Week */
-    .week-card { padding: 6px 8px; }
-    .week-list { display: flex; flex-direction: column; gap: 3px; }
-    .weekday {
-      display: grid;
-      grid-template-columns: 58px minmax(0, 1fr);
-      gap: 6px;
-      align-items: center;
-      min-height: 25px;
-      padding: 3px 6px;
-      border-radius: 7px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      min-width: 0;
-    }
-    .weekday--today { border-color: var(--accent); background: var(--accent-soft); }
-    .weekday--past { opacity: 0.72; }
-    .weekday__date { display: flex; flex-direction: column; line-height: 1.15; font-variant-numeric: tabular-nums; }
-    .weekday__main { font-size: 11px; font-weight: 680; display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
-    .weekday__sub { font-size: 9.5px; color: var(--muted); }
-    .today-dot { display: inline-block; padding: 0 3px; border-radius: 4px; background: var(--accent); color: #fff; font-size: 8.5px; font-weight: 650; }
-    .week-events { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 4px; min-width: 0; }
-    .event-btn {
-      appearance: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 2px 6px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: var(--card);
-      color: var(--ink);
-      font-size: 11px;
-      line-height: 1.3;
-      text-align: left;
-      cursor: pointer;
-      max-width: 100%;
-    }
-    .event-btn:hover { border-color: var(--accent); }
-    .event-btn--done { background: var(--done-soft); border-color: rgba(34, 108, 76, 0.24); }
-    .event-btn--done .event-text { color: var(--muted); text-decoration: line-through; }
-    .event-btn--full { display: flex; width: 100%; padding: 4px 7px; }
-    .event-time { flex: none; font: 500 10px/1 var(--mono); color: var(--muted); }
-    .event-text { min-width: 0; overflow-wrap: anywhere; flex: 1 1 auto; }
-    .empty-inline { margin: 0; font-size: 11px; color: var(--muted); line-height: 1.35; }
+    .n7-list { display: flex; flex-direction: column; gap: 3px; }
+    .n7-row { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 6px; padding: 3px 6px; min-height: 24px; align-items: center; border-radius: 7px; background: var(--bg); border: 1px solid var(--line); }
+    .n7-date { font-size: 10.5px; font-weight: 680; display: flex; flex-direction: column; line-height: 1.1; cursor: pointer; text-align: left; background: none; border: 0; padding: 0; }
+    .n7-sub { font-size: 9px; color: var(--muted); font-weight: 500; }
+    .cross-badge { font-size: 8.5px; padding: 0 3px; border-radius: 3px; background: var(--important-soft); color: var(--important); font-weight: 700; margin-left: 2px; }
+    .events-row { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; min-width: 0; }
+    .ev-btn { appearance: none; display: inline-flex; align-items: center; gap: 3px; padding: 1px 5px; border: 1px solid var(--line); border-left-width: 2.5px; border-radius: 5px; background: var(--card); color: var(--ink); font-size: 10.5px; line-height: 1.25; cursor: pointer; max-width: 100%; text-align: left; }
+    .ev-btn--schedule { border-left-color: var(--cat-schedule); }
+    .ev-btn--todo { border-left-color: var(--cat-todo); }
+    .ev-btn--dev { border-left-color: var(--cat-dev); background: rgba(91, 71, 176, 0.05); }
+    .ev-btn--done { border-left-color: var(--done); background: var(--done-soft); }
+    .ev-btn--done .ev-text { color: var(--muted); text-decoration: line-through; }
+    .ev-btn--more { border-style: dashed; border-color: rgba(91, 71, 176, 0.45); color: var(--cat-dev); background: var(--cat-dev-soft); font-weight: 650; }
+    .ev-btn--full { display: flex; width: 100%; padding: 3px 6px; }
+    .ev-text { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1 1 auto; }
+    .ev-time { flex: none; font: 500 9.5px/1 var(--mono); color: var(--muted); }
 
-    /* Rest of month & Dates */
-    .month-stat { font-size: 11px; font-weight: 650; color: var(--accent); margin: 0 0 5px; font-variant-numeric: tabular-nums; }
-    .dates-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
-    .date-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 5px 8px;
-      border-radius: 8px;
-      background: var(--rose-soft);
-      border: 1px solid rgba(158, 75, 100, 0.22);
-      font-size: 11.5px;
-    }
+    .group-box { padding: 5px 7px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); border-left: 3px solid var(--grp-teal); display: flex; flex-direction: column; gap: 2px; }
+    .dev-card { border-left: 3px solid var(--cat-dev); }
+    .dev-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+    .dev-stat { padding: 4px 6px; border-radius: 7px; background: var(--bg); border: 1px solid var(--line); display: flex; align-items: baseline; justify-content: space-between; }
+    .dev-stat strong { font-size: 14px; color: var(--cat-dev); }
+    .dev-stat--done strong { color: var(--done); }
+    .dev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; margin-top: 8px; }
+    .dev-item { padding: 9px 11px; border: 1px solid var(--line); border-left: 3px solid var(--cat-dev); border-radius: 11px; background: var(--card); display: flex; flex-direction: column; gap: 4px; }
+    .dev-item--stable { border-left-color: var(--done); }
+    .dev-kv { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 3px 8px; font-size: 11px; }
+    .dev-kv span:nth-child(odd) { color: var(--muted); font-weight: 600; }
+    .filter-bar { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+    .filter-btn { appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--muted); font-size: 11px; font-weight: 580; padding: 3px 9px; border-radius: 999px; cursor: pointer; }
+    .filter-btn[aria-pressed="true"] { background: var(--cat-dev); color: #fff; border-color: var(--cat-dev); }
 
-    /* Footer */
-    .footer {
-      margin-top: 10px;
-      padding: 7px 2px 0;
-      border-top: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px 12px;
-      flex-wrap: wrap;
-      color: var(--soft);
-      font-size: 10.5px;
-    }
-    .textbtn {
-      appearance: none;
-      padding: 0;
-      border: 0;
-      background: none;
-      color: var(--accent);
-      font: inherit;
-      text-decoration: underline;
-      cursor: pointer;
-    }
+    .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+    .chip { display: inline-flex; align-items: center; gap: 3px; height: 18px; padding: 0 6px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 10px; font-weight: 550; text-decoration: none; }
+    .chip--local { background: var(--layer2); color: var(--muted); border: 1px dashed var(--line-strong); }
+    .empty-inline { margin: 0; font-size: 10.5px; color: var(--muted); }
+    .footer { margin-top: 10px; padding: 6px 2px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; color: var(--soft); font-size: 10px; }
+    .textbtn { appearance: none; padding: 0; border: 0; background: none; color: var(--accent); text-decoration: underline; cursor: pointer; }
 
-    /* Read-Only Detail Drawer (lives outside #app so TOC/refresh never destroy it) */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      display: flex;
-      justify-content: flex-end;
-      background: rgba(15, 20, 24, 0.42);
-    }
-    .drawer-panel {
-      width: min(420px, 100%);
-      height: 100%;
-      background: var(--card);
-      border-left: 1px solid var(--line-strong);
-      display: flex;
-      flex-direction: column;
-      box-shadow: -8px 0 32px rgba(0, 0, 0, 0.16);
-    }
-    .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--line);
-      flex: none;
-    }
-    .drawer-body {
-      flex: 1 1 auto;
-      overflow-y: auto;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .drawer-title { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 720; overflow-wrap: anywhere; }
-    .drawer-sec-title { font-size: 11px; font-weight: 650; color: var(--muted); letter-spacing: 0.04em; margin-bottom: 4px; }
-    .drawer-notes { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.6; overflow-wrap: anywhere; }
-    .drawer-source { font-size: 11px; color: var(--soft); }
-
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(16px + env(safe-area-inset-bottom));
-      z-index: 70;
-      max-width: calc(100vw - 24px);
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(27, 30, 33, 0.94);
-      color: #fff;
-      font-size: 12px;
-      pointer-events: none;
-      opacity: 0;
-      transform: translate(-50%, 8px);
-      transition: opacity 0.18s ease, transform 0.18s ease;
-    }
+    .drawer-backdrop { position: fixed; inset: 0; z-index: 60; display: flex; justify-content: flex-end; background: rgba(15, 20, 24, 0.42); }
+    .drawer-panel { width: min(430px, 100%); height: 100%; background: var(--card); border-left: 1px solid var(--line-strong); display: flex; flex-direction: column; box-shadow: -8px 0 32px rgba(0, 0, 0, 0.16); }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+    .drawer-body { flex: 1 1 auto; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .drawer-title { margin: 0; font-size: 17px; font-weight: 720; overflow-wrap: anywhere; }
+    .drawer-sec-title { font-size: 11px; font-weight: 680; color: var(--muted); margin-bottom: 4px; }
+    .drawer-pre { margin: 0; padding: 9px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); white-space: pre-wrap; word-break: break-word; font-size: 11.5px; }
+    .toast { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 70; padding: 8px 14px; border-radius: 999px; background: rgba(27, 30, 33, 0.94); color: #fff; font-size: 12px; opacity: 0; transform: translate(-50%, 8px); transition: opacity 0.18s ease, transform 0.18s ease; pointer-events: none; }
     .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
-    /* Desktop High-Density One-Screen Panorama */
     @media (min-width: 960px) {
-      .app { padding: 0 16px 8px; }
+      .app { padding: 0 16px 10px; }
       .topbar { margin: 0 -16px; padding: 5px 16px; }
       .pc-nav { display: inline-flex; }
       .snap-time { display: inline; }
       .toc { display: none; }
-      .sec-anchor { scroll-margin-top: 52px; }
-      .hero { margin-top: 6px; padding: 5px 12px; }
-      .tagline { font-size: 17px; }
-      .year__num { font-size: 19px; }
-      .bento-top { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 8px; margin-top: 6px; }
-      .bento-bottom { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.65fr) minmax(0, 0.85fr); gap: 8px; margin-top: 6px; }
-      .bento-bottom--noGroups { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
-      .section { gap: 4px; }
-      .sec-head { min-height: 16px; }
-      .sec-head h2 { font-size: 12.5px; }
-      .crit-stack { gap: 6px; }
-      .crit-subgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-      .flight-card { padding: 6px 10px; gap: 4px; }
-      .code-pill { height: 18px; font-size: 10px; }
-      .iata { font-size: 16px; }
-      .city { font-size: 10px; }
-      .kv__val { font-size: 11px; }
-      .chip { height: 20px; font-size: 10px; padding: 0 6px; }
-      .flight-mid { grid-template-columns: minmax(165px, 0.92fr) minmax(0, 1.58fr); gap: 8px; }
-      .flight-kv { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 0; padding-left: 8px; border-top: 0; border-left: 1px solid var(--line); }
-      .crit-card { padding: 6px 8px; gap: 3px; }
-      .card-btn { font-size: 11.5px; line-height: 1.25; }
-      .countdown { height: 18px; padding: 0 6px; font-size: 10px; }
-      .card-meta { font-size: 10px; gap: 1px 6px; }
-      .card-note { -webkit-line-clamp: 1; font-size: 10.5px; line-height: 1.3; }
-      .gpx-box { padding: 3px 6px; font-size: 10px; }
-      .card { padding: 7px 9px; }
-      .todos { gap: 5px; }
-      .todo { padding: 5px 8px; gap: 7px; }
-      .todo__title { font-size: 12px; line-height: 1.25; }
-      .todo__note { -webkit-line-clamp: 1; font-size: 10.5px; line-height: 1.3; }
-      .group-card { gap: 4px; }
-      .group-title { font-size: 13px; }
-      .group-sub { font-size: 10px; }
-      .next-highlight { padding: 4px 7px; }
-      .milestone-list { gap: 2px; }
-      .milestone-row { padding: 2px 5px; grid-template-columns: 56px minmax(0, 1fr); }
-      .milestone-btn { font-size: 11px; }
-      .week-card { padding: 5px 7px; }
-      .week-list { gap: 2px; }
-      .weekday { grid-template-columns: 52px minmax(0, 1fr); gap: 5px; padding: 2px 5px; min-height: 22px; }
-      .weekday__main { font-size: 10.5px; }
-      .weekday__sub { font-size: 9px; }
-      .week-events { gap: 2px 4px; }
-      .event-btn { padding: 1px 5px; font-size: 10.5px; line-height: 1.25; }
-      .event-btn--full { padding: 3px 6px; }
-      .event-time { font-size: 9.5px; }
-      .event-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .side-stack { gap: 6px; }
-      .month-stat { margin-bottom: 4px; font-size: 10.5px; }
-      .footer { margin-top: 6px; padding: 5px 2px 0; font-size: 10px; }
+      .pano-grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+      .crit-subgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .flight-mid { grid-template-columns: minmax(150px, 0.9fr) minmax(0, 1.6fr); }
+      .flight-kv { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-left: 8px; border-left: 1px solid var(--line); }
     }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    @media (max-width: 959px) {
+      .ev-text { white-space: normal; overflow-wrap: anywhere; }
+      .crit-subgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .crit-subgrid { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>
@@ -805,7 +254,6 @@
       </form>
       <p id="gateMsg" class="gate__msg" role="status" aria-live="polite"></p>
       <p class="gate__fine">口令只在这台设备本地解密，不上传、不写入链接。记住后下次直接打开；忘记请加 <code>#forget</code>。</p>
-      <a class="gate__back" href="../">← 回旧云入口（回退）</a>
     </main>
   </div>
 
@@ -817,7 +265,6 @@
   <script>
     (function () {
       'use strict'
-
       var DATA_FILE = 'data.enc.json'
       var STORE_KEY = 'tobyWorkbenchMirrorPassphraseV1'
       var FORMAT = 'twb-mirror-v1'
@@ -835,675 +282,286 @@
       var toast = document.getElementById('toast')
 
       var state = {
-        password: null,
-        envelope: null,
-        payload: null,
-        refreshing: false,
-        pollTimer: null,
-        activeSection: 'sec-critical',
-        tocExpanded: false,
-        tocLockUntil: 0,
-        tocTargetId: null,
-        spyCleanup: null,
-        itemsById: {},
-        groupsExpanded: {},
+        password: null, envelope: null, payload: null, refreshing: false, pollTimer: null,
+        view: 'panorama', devSubTab: 'all', devFilter: 'all',
+        activeSection: 'sec-today', tocExpanded: false, spyCleanup: null,
+        itemsById: {}, daysByDate: {}, expsById: {},
       }
 
-      function UnlockError(message) { this.name = 'UnlockError'; this.message = message || 'unlock failed' }
+      function UnlockError(m) { this.name = 'UnlockError'; this.message = m || 'unlock failed' }
       UnlockError.prototype = Object.create(Error.prototype)
-      UnlockError.prototype.constructor = UnlockError
-
-      function FormatError(message) { this.name = 'FormatError'; this.message = message || 'bad payload' }
+      function FormatError(m) { this.name = 'FormatError'; this.message = m || 'bad payload' }
       FormatError.prototype = Object.create(Error.prototype)
-      FormatError.prototype.constructor = FormatError
-
-      function getStored() {
-        try { return window.localStorage.getItem(STORE_KEY) || '' } catch (e) { return '' }
-      }
-      function setStored(value) {
-        try { if (value) window.localStorage.setItem(STORE_KEY, value); else window.localStorage.removeItem(STORE_KEY) } catch (e) {}
-      }
-
+      function getStored() { try { return window.localStorage.getItem(STORE_KEY) || '' } catch (e) { return '' } }
+      function setStored(v) { try { if (v) window.localStorage.setItem(STORE_KEY, v); else window.localStorage.removeItem(STORE_KEY) } catch (e) {} }
       var toastTimer = 0
-      function showToast(message) {
-        toast.textContent = message
-        toast.classList.add('is-visible')
-        window.clearTimeout(toastTimer)
-        toastTimer = window.setTimeout(function () { toast.classList.remove('is-visible') }, 2400)
-      }
+      function showToast(m) { toast.textContent = m; toast.classList.add('is-visible'); window.clearTimeout(toastTimer); toastTimer = window.setTimeout(function () { toast.classList.remove('is-visible') }, 2400) }
+      function setGateMessage(m, isErr) { gateMessage.textContent = m || ''; if (isErr) gateMessage.setAttribute('data-kind', 'error'); else gateMessage.removeAttribute('data-kind') }
+      function cleanupSpy() { if (state.spyCleanup) { state.spyCleanup(); state.spyCleanup = null } }
+      function closeDrawer() { drawerEl.hidden = true; drawerEl.innerHTML = '' }
+      function stopPolling() { if (state.pollTimer) window.clearInterval(state.pollTimer); state.pollTimer = null }
+      function showGate(m, isErr) { stopPolling(); cleanupSpy(); closeDrawer(); gate.hidden = false; app.hidden = true; app.innerHTML = ''; setGateMessage(m, isErr); unlockButton.disabled = false; unlockButton.textContent = '解锁镜像' }
+      function hideGate() { gate.hidden = true; app.hidden = false; setGateMessage('', false) }
 
-      function setGateMessage(message, isError) {
-        gateMessage.textContent = message || ''
-        if (isError) gateMessage.setAttribute('data-kind', 'error')
-        else gateMessage.removeAttribute('data-kind')
-      }
-
-      function cleanupSpy() {
-        if (state.spyCleanup) {
-          state.spyCleanup()
-          state.spyCleanup = null
-        }
-      }
-
-      function closeDrawer() {
-        drawerEl.hidden = true
-        drawerEl.innerHTML = ''
-      }
-
-      function showGate(message, isError) {
-        stopPolling()
-        cleanupSpy()
-        closeDrawer()
-        gate.hidden = false
-        app.hidden = true
-        app.innerHTML = ''
-        setGateMessage(message, isError)
-        unlockButton.disabled = false
-        unlockButton.textContent = '解锁镜像'
-      }
-
-      function hideGate() {
-        gate.hidden = true
-        app.hidden = false
-        setGateMessage('', false)
-      }
-
-      function bytesToHex(bytes) {
-        return Array.prototype.map.call(new Uint8Array(bytes), function (b) {
-          return b.toString(16).padStart(2, '0')
-        }).join('')
-      }
-      function base64Bytes(value) {
-        try {
-          var raw = window.atob(value)
-          var bytes = new Uint8Array(raw.length)
-          for (var i = 0; i < raw.length; i += 1) bytes[i] = raw.charCodeAt(i)
-          return bytes
-        } catch (e) { throw new FormatError('bad base64') }
-      }
-      function joinBytes(a, b) {
-        var out = new Uint8Array(a.length + b.length)
-        out.set(a, 0)
-        out.set(b, a.length)
-        return out
-      }
-
+      function bytesToHex(b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return x.toString(16).padStart(2, '0') }).join('') }
+      function base64Bytes(v) { try { var r = window.atob(v), b = new Uint8Array(r.length); for (var i = 0; i < r.length; i += 1) b[i] = r.charCodeAt(i); return b } catch (e) { throw new FormatError('bad base64') } }
+      function joinBytes(a, b) { var o = new Uint8Array(a.length + b.length); o.set(a, 0); o.set(b, a.length); return o }
       async function fetchEnvelope() {
-        var url = new URL(DATA_FILE, window.location.href)
-        url.searchParams.set('t', String(Date.now()))
-        var response = await window.fetch(url.toString(), { cache: 'no-store', credentials: 'omit' })
-        if (!response.ok) throw new Error('HTTP ' + response.status)
-        var envelope = await response.json()
-        if (!envelope || envelope.format !== FORMAT) throw new FormatError('unsupported format')
-        return envelope
+        var url = new URL(DATA_FILE, window.location.href); url.searchParams.set('t', String(Date.now()))
+        var res = await window.fetch(url.toString(), { cache: 'no-store', credentials: 'omit' })
+        if (!res.ok) throw new Error('HTTP ' + res.status)
+        var env = await res.json(); if (!env || env.format !== FORMAT) throw new FormatError('unsupported format'); return env
       }
-
-      async function decryptEnvelope(envelope, password) {
+      async function decryptEnvelope(env, password) {
         if (!window.crypto || !window.crypto.subtle) throw new FormatError('WebCrypto unavailable')
-        var kdf = envelope.kdf || {}
-        var cipher = envelope.cipher || {}
-        if (kdf.algorithm !== 'PBKDF2-HMAC-SHA-256' || cipher.algorithm !== 'AES-256-GCM') {
-          throw new FormatError('unsupported algorithm')
-        }
-        if (!Number.isInteger(kdf.iterations) || kdf.iterations < 100000 || kdf.iterations > 2000000) {
-          throw new FormatError('bad KDF parameters')
-        }
-        var salt = base64Bytes(kdf.salt)
-        var iv = base64Bytes(cipher.iv)
-        var tag = base64Bytes(cipher.tag)
-        var ciphertext = base64Bytes(cipher.ciphertext)
-        if (salt.length !== 16 || iv.length !== 12 || tag.length !== 16) throw new FormatError('bad crypto parameters')
-        var material = await window.crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveKey'])
-        var key = await window.crypto.subtle.deriveKey(
-          { name: 'PBKDF2', salt: salt, iterations: kdf.iterations, hash: 'SHA-256' },
-          material,
-          { name: 'AES-GCM', length: 256 },
-          false,
-          ['decrypt']
-        )
-        var plainBytes
-        try {
-          plainBytes = await window.crypto.subtle.decrypt(
-            { name: 'AES-GCM', iv: iv, additionalData: encoder.encode(AAD), tagLength: 128 },
-            key,
-            joinBytes(ciphertext, tag)
-          )
-        } catch (e) { throw new UnlockError('incorrect password or changed data') }
-        var digest = await window.crypto.subtle.digest('SHA-256', plainBytes)
-        if (bytesToHex(digest) !== envelope.revision) throw new UnlockError('integrity check failed')
-        var payload
-        try { payload = JSON.parse(decoder.decode(plainBytes)) } catch (e) { throw new FormatError('invalid JSON') }
+        var kdf = env.kdf || {}, cipher = env.cipher || {}
+        if (kdf.algorithm !== 'PBKDF2-HMAC-SHA-256' || cipher.algorithm !== 'AES-256-GCM') throw new FormatError('unsupported algorithm')
+        var salt = base64Bytes(kdf.salt), iv = base64Bytes(cipher.iv), tag = base64Bytes(cipher.tag), ct = base64Bytes(cipher.ciphertext)
+        var mat = await window.crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveKey'])
+        var key = await window.crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: kdf.iterations, hash: 'SHA-256' }, mat, { name: 'AES-GCM', length: 256 }, false, ['decrypt'])
+        var plain
+        try { plain = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv, additionalData: encoder.encode(AAD), tagLength: 128 }, key, joinBytes(ct, tag)) }
+        catch (e) { throw new UnlockError('incorrect password or changed data') }
+        var digest = await window.crypto.subtle.digest('SHA-256', plain)
+        if (bytesToHex(digest) !== env.revision) throw new UnlockError('integrity check failed')
+        var payload = JSON.parse(decoder.decode(plain))
         if (!payload || payload.version !== 4) throw new FormatError('unsupported payload')
         return payload
       }
 
-      function esc(value) {
-        return String(value === null || value === undefined ? '' : value).replace(/[&<>"']/g, function (c) {
-          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
-        })
-      }
-      function text(value, fallback) {
-        var out = value === null || value === undefined ? '' : String(value).trim()
-        return out || (fallback === undefined ? '' : fallback)
-      }
-      function asArray(value) { return Array.isArray(value) ? value : [] }
-      function safeHref(value) {
-        if (typeof value !== 'string' || !/^https?:\/\//i.test(value.trim())) return null
-        try {
-          var url = new URL(value.trim())
-          return (url.protocol === 'https:' || url.protocol === 'http:') ? url.href : null
-        } catch (e) { return null }
-      }
-      function isLocalDoc(link) {
-        if (!link) return false
-        var href = String(link.href || link.url || '')
-        return link.isLocalDoc === true || typeof link.archiveDoc === 'string' || /^\/?toby-workbench\/api\/v4\/doc/.test(href)
-      }
-      function linkChips(item, inline) {
-        var all = asArray(item && item.links).concat(asArray(item && item.attachments).map(function (att) {
-          return { label: att && (att.label || att.kind), href: att && (att.url || att.href), kind: att && att.kind }
-        }))
-        var seen = {}
-        var chips = []
-        all.forEach(function (link) {
-          if (!link || typeof link !== 'object') return
-          var local = isLocalDoc(link)
-          var href = local ? null : safeHref(link.href || link.url)
-          var label = text(link.label, text(link.kind, '材料'))
-          var key = (local ? 'local:' : (href || 'plain:')) + '|' + label
-          if (seen[key]) return
-          seen[key] = true
-          if (local) {
-            chips.push('<span class="chip chip--local" title="原文只保存在 Mac 的 DSH 主入口">' + esc(label) + '<span class="chip__meta">本机原文</span></span>')
-          } else if (href) {
-            chips.push('<a class="chip" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' ↗</a>')
-          } else {
-            chips.push('<span class="chip">' + esc(label) + '</span>')
-          }
-        })
-        if (!chips.length) return ''
-        return inline ? chips.join('') : '<div class="chips">' + chips.join('') + '</div>'
-      }
-
-      var WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
-      function parseDateParts(dateStr) {
-        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ''))
-        return m ? { year: Number(m[1]), month: Number(m[2]), day: Number(m[3]) } : null
-      }
-      function weekdayOf(dateStr) {
-        var p = parseDateParts(dateStr)
-        return p ? WEEKDAYS[new Date(Date.UTC(p.year, p.month - 1, p.day)).getUTCDay()] : ''
-      }
-      function monthDay(dateStr) {
-        var p = parseDateParts(dateStr)
-        return p ? p.month + '/' + p.day : text(dateStr, '—')
-      }
-      function formatTime(iso, includeDate) {
+      function esc(v) { return String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
+      function text(v, fb) { var o = v === null || v === undefined ? '' : String(v).trim(); return o || (fb === undefined ? '' : fb) }
+      function arr(v) { return Array.isArray(v) ? v : [] }
+      function catOf(item) { return (item && (item.category === 'todo' || item.category === 'dev' || item.category === 'schedule')) ? item.category : 'schedule' }
+      function catLabel(cat) { return cat === 'todo' ? '待办' : (cat === 'dev' ? '功能开发' : '日程') }
+      function grpCls(accent) { return ['teal', 'coral', 'forest', 'amber', 'plum'].indexOf(accent) !== -1 ? 'grp-chip--' + accent : 'grp-chip--teal' }
+      function md(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); return m ? Number(m[2]) + '/' + Number(m[3]) : text(s, '—') }
+      var WDS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
+      function wd(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); return m ? WDS[new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))).getUTCDay()] : '' }
+      function fmtTime(iso, withDate) {
         if (!iso) return ''
-        var d = new Date(iso)
-        if (Number.isNaN(d.getTime())) return ''
+        var d = new Date(iso); if (Number.isNaN(d.getTime())) return ''
         try {
-          var parts = new Intl.DateTimeFormat('zh-CN', {
-            timeZone: 'Asia/Singapore', month: '2-digit', day: '2-digit',
-            hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-          }).formatToParts(d)
-          var map = {}
-          parts.forEach(function (part) { map[part.type] = part.value })
-          var clock = map.hour + ':' + map.minute
-          return includeDate ? (Number(map.month) + '/' + Number(map.day) + ' ' + clock) : clock
+          var parts = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Singapore', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d)
+          var map = {}; parts.forEach(function (p) { map[p.type] = p.value })
+          return withDate ? (Number(map.month) + '/' + Number(map.day) + ' ' + map.hour + ':' + map.minute) : (map.hour + ':' + map.minute)
         } catch (e) { return '' }
       }
-      function registerItem(item) {
-        if (item && item.id) state.itemsById[item.id] = item
+      function safeHref(v) { if (typeof v !== 'string' || !/^https?:\/\//i.test(v.trim())) return null; try { var u = new URL(v.trim()); return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : null } catch (e) { return null } }
+      function isLocalDoc(l) { return l && (l.isLocalDoc === true || typeof l.archiveDoc === 'string' || /^\/?toby-workbench\/api\/v4\/doc/.test(String(l.href || l.url || ''))) }
+      function linkChips(item) {
+        var list = arr(item && item.links)
+        if (!list.length) return ''
+        return '<div class="chips">' + list.map(function (l) {
+          if (isLocalDoc(l)) return '<span class="chip chip--local">' + esc(text(l.label, '材料')) + '</span>'
+          var href = safeHref(l.href || l.url)
+          return href ? '<a class="chip" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(text(l.label, '链接')) + ' ↗</a>' : ''
+        }).join('') + '</div>'
       }
-      function tocList(hasGroups) {
-        var list = [
-          { id: 'sec-critical', label: '关键事项', short: '关键' },
-          { id: 'sec-todos', label: '今日待办', short: '待办' },
-        ]
-        if (hasGroups) list.push({ id: 'sec-groups', label: '重要事项组', short: '事项组' })
-        list.push(
-          { id: 'sec-week', label: '本周', short: '本周' },
-          { id: 'sec-month', label: '本月', short: '本月' },
-          { id: 'sec-dates', label: '生日/纪念日', short: '纪念日' }
-        )
-        return list
-      }
-
-      function completionLabel(item) {
+      function compLabel(item) {
         if (!item || item.completed !== true) return ''
         if (item.completionSource === 'archive' || item.completedBy === 'archive') return '账本已完成'
         if (item.completedBy === 'toby') return 'Toby 同步完成'
         return '已完成'
       }
-
-      function criticalSummaryText(list) {
-        var arr = asArray(list)
-        var total = arr.length
-        var done = arr.filter(function (item) { return item && item.completed === true }).length
-        var pending = total - done
-        if (done === 0) return total + ' 项'
-        if (pending === 0) return '共 ' + total + ' 项 · 已全部完成'
-        return pending + ' 项待办 · 已完成 ' + done + ' 项'
+      function tocItems() {
+        return [
+          { id: 'sec-today', label: '今日', short: '今日' },
+          { id: 'sec-next7', label: '接下来七天', short: '未来7天' },
+          { id: 'sec-rest-month', label: '本月剩余', short: '本月剩余' },
+          { id: 'sec-dev', label: '功能开发', short: '功能开发' },
+        ]
       }
-
-      function renderFlightCard(item) {
-        registerItem(item)
-        var f = item.flight || {}
-        var done = item.completed === true
-        var arriveBy = f.airportArriveBy ? formatTime(f.airportArriveBy, true) : '未知'
-        var depart = f.departureAt ? formatTime(f.departureAt, true) : '未知'
-        var status = text(f.statusLabel, '未知')
-        var gateCounter = text(f.gate, '未知') + ' · ' + text(f.checkInCounter, '未知')
-        var updated = f.statusUpdatedAt ? formatTime(f.statusUpdatedAt, true) : ''
-        var when = item.countdown && text(item.countdown.label) ? item.countdown.label : monthDay(item.date)
-        var badge = done
-          ? '<span class="tag tag--done">✓ ' + esc(completionLabel(item)) + '</span>'
-          : '<span class="countdown">' + esc(when) + '</span>'
-        return '<article class="flight-card' + (done ? ' flight-card--done' : '') + '">' +
-          '<div class="flight-top">' +
-            '<div class="flight-id-row">' +
-              '<span class="code-pill">' + esc(text(f.number, 'FLIGHT')) + '</span>' +
-              '<button type="button" class="card-btn" data-open-item="' + esc(item.id) + '">' + esc(text(item.title)) + '</button>' +
-            '</div>' +
-            badge +
-          '</div>' +
-          '<div class="flight-mid">' +
-            '<div class="route-row">' +
-              '<div class="airport"><span class="iata">' + esc(text(f.fromCode, '—')) + '</span><span class="city">' + esc(text([f.fromCity, f.fromTerminal].filter(Boolean).join(' '))) + '</span></div>' +
-              '<div class="route-line" aria-hidden="true"><span class="route-track"></span><span class="route-plane">✈</span><span class="route-track"></span></div>' +
-              '<div class="airport airport--end"><span class="iata">' + esc(text(f.toCode, '—')) + '</span><span class="city">' + esc(text([f.toCity, f.toTerminal].filter(Boolean).join(' '))) + '</span></div>' +
-            '</div>' +
-            '<div class="flight-kv">' +
-              '<div class="kv"><span class="kv__label">必须到机场</span><span class="kv__val kv__val--alert">' + esc(arriveBy) + '</span></div>' +
-              '<div class="kv"><span class="kv__label">起飞</span><span class="kv__val">' + esc(depart) + '</span></div>' +
-              '<div class="kv"><span class="kv__label">航班动态</span><span class="kv__val kv__val--muted">' + esc(status) + '</span></div>' +
-              '<div class="kv"><span class="kv__label">登机口 / 柜台</span><span class="kv__val kv__val--muted">' + esc(gateCounter) + '</span></div>' +
-            '</div>' +
-          '</div>' +
-          '<div class="chips">' +
-            linkChips(item, true) +
-            (updated ? '<span class="sec-sub">核对 ' + esc(updated) + '</span>' : '') +
-            '<button type="button" class="btn btn--ghost" style="height:21px;padding:0 7px;font-size:10.5px" data-open-item="' + esc(item.id) + '">查看详情</button>' +
-          '</div>' +
-        '</article>'
-      }
-
-      function renderCriticalCard(item) {
-        registerItem(item)
-        var isHike = item.kind === 'hike'
-        var done = item.completed === true
-        var when = item.countdown && text(item.countdown.label) ? item.countdown.label : monthDay(item.date)
-        var meta = monthDay(item.date) + (item.timeLabel && !item.allDay ? ' ' + item.timeLabel : ' · 全天')
-        var loc = item.location ? item.location : '地点：未知'
-        var extra = ''
-        if (isHike) {
-          var ready = asArray(item.attachments).length > 0
-          extra = '<div class="gpx-box' + (ready ? ' gpx-box--ready' : '') + '">' + esc(item.routeMeta && item.routeMeta.gpxNote ? item.routeMeta.gpxNote : (ready ? '路线文件已就绪' : '暂未绑定 GPX 轨迹')) + '</div>'
-        } else if (asArray(item.notes).length) {
-          extra = '<div class="card-note">' + esc(item.notes[0]) + '</div>'
-        }
-        var badge = done
-          ? '<span class="tag tag--done">✓ ' + esc(completionLabel(item)) + '</span>'
-          : '<span class="countdown' + (isHike ? ' countdown--teal' : '') + '">' + esc(when) + '</span>'
-        return '<article class="crit-card' + (isHike ? ' crit-card--hike' : '') + (done ? ' crit-card--done' : '') + '">' +
-          '<div class="crit-top">' +
-            '<button type="button" class="card-btn" data-open-item="' + esc(item.id) + '">' + esc(text(item.title)) + '</button>' +
-            badge +
-          '</div>' +
-          '<div class="card-meta"><span>' + esc(meta) + '</span><span>' + esc(loc) + '</span></div>' +
-          extra +
-          linkChips(item) +
-        '</article>'
-      }
-
-      function renderTodo(todo) {
-        var done = todo && todo.completed === true
-        var flags = []
-        if (todo.olId) flags.push('<span class="tag">' + esc(todo.olId) + '</span>')
-        if (!done && todo.importance === 'critical') flags.push('<span class="tag tag--crit">关键</span>')
-        if (!done && todo.overdue) flags.push('<span class="tag tag--warn">跨日待跟进</span>')
-        if (done) flags.push('<span class="tag tag--done">' + esc(completionLabel(todo)) + '</span>')
-        var cls = 'todo' + (done ? ' is-done' : '') + (!done && todo.importance === 'critical' ? ' todo--crit' : '')
-        return '<li class="' + cls + '">' +
-          '<span class="todo__box" role="img" aria-label="' + (done ? '已完成' : '未完成') + '">' + (done ? '✓' : '') + '</span>' +
-          '<div class="todo__body">' +
-            '<div class="todo__head"><span class="todo__title">' + esc(text(todo.title)) + '</span>' + (flags.length ? '<div class="todo__flags">' + flags.join('') + '</div>' : '') + '</div>' +
-            (todo.note ? '<div class="todo__note">' + esc(todo.note) + '</div>' : '') +
-            linkChips(todo) +
-          '</div>' +
-        '</li>'
-      }
-
-      function renderGroup(group) {
-        var items = asArray(group.items)
-        var isOpen = Boolean(state.groupsExpanded[group.id])
-        var shown = isOpen ? items : items.slice(0, 4)
-        var timing = group.daysUntilStart > 0 ? group.daysUntilStart + ' 天后开始' : '进行中'
-        var nextHtml = ''
-        if (group.nextCritical) {
-          registerItem(group.nextCritical)
-          nextHtml = '<div class="next-highlight">' +
-            '<div style="min-width:0"><div class="kv__label">下一个关键节点</div><button type="button" class="card-btn" data-open-item="' + esc(group.nextCritical.id) + '">' + esc(group.nextCritical.title) + '</button></div>' +
-            '<span class="countdown countdown--teal">' + esc(text(group.nextCritical.countdown && group.nextCritical.countdown.label, monthDay(group.nextCritical.date))) + '</span>' +
-          '</div>'
-        }
-        var rows = shown.map(function (item) {
-          registerItem(item)
-          var done = item.completed === true
-          var dotCls = done ? 'dot--done' : (item.importance === 'critical' ? 'dot--critical' : (item.importance === 'important' ? 'dot--important' : 'dot--trip'))
-          return '<li class="milestone-row">' +
-            '<span class="milestone-date">' + esc(monthDay(item.date) + (item.timeLabel ? ' ' + item.timeLabel : '')) + '</span>' +
-            '<button type="button" class="card-btn milestone-btn' + (done ? ' milestone-btn--done' : '') + '" title="' + esc(item.title) + '" data-open-item="' + esc(item.id) + '"><span class="dot ' + dotCls + '"></span>' + (done ? '<span class="tag tag--done tag--xs" style="margin-right:4px">✓</span>' : '') + esc(item.title) + '</button>' +
-          '</li>'
-        }).join('')
-        var toggleBtn = items.length > 4
-          ? '<div><button type="button" class="btn btn--ghost" style="height:24px;font-size:11px" data-toggle-group="' + esc(group.id) + '">' + (isOpen ? '收起节点' : '展开全部 ' + items.length + ' 个节点') + '</button></div>'
-          : ''
-        return '<article class="card group-card">' +
-          '<div class="group-top">' +
-            '<div style="min-width:0"><h3 class="group-title">' + esc(group.title) + '</h3>' + (group.subtitle ? '<div class="group-sub">' + esc(group.subtitle) + '</div>' : '') + '</div>' +
-            '<div class="chips"><span class="tag tag--teal">' + esc(monthDay(group.startDate) + ' – ' + monthDay(group.endDate)) + '</span><span class="tag">' + esc(timing) + '</span></div>' +
-          '</div>' +
-          nextHtml +
-          '<ul class="milestone-list">' + rows + '</ul>' +
-          toggleBtn +
-        '</article>'
-      }
-
-      function renderWeek(week) {
-        var days = asArray(week && week.days)
-        if (!days.length) return '<div class="card"><p class="empty-inline">本周暂无日程</p></div>'
-        var rows = days.map(function (day) {
-          var items = asArray(day.items)
-          var evHtml = items.length
-            ? items.map(function (item) {
-                registerItem(item)
-                var done = item.completed === true
-                var dotCls = done ? 'dot--done' : (item.importance === 'critical' ? 'dot--critical' : (item.importance === 'important' ? 'dot--important' : (item.kind === 'birthday' || item.kind === 'anniversary' ? 'dot--date' : 'dot--trip')))
-                var titleAttr = done ? item.title + '（' + completionLabel(item) + '）' : item.title
-                return '<button type="button" class="event-btn' + (done ? ' event-btn--done' : '') + '" title="' + esc(titleAttr) + '" data-open-item="' + esc(item.id) + '">' +
-                  '<span class="dot ' + dotCls + '"></span>' +
-                  (item.timeLabel ? '<span class="event-time">' + esc(item.timeLabel) + '</span>' : '') +
-                  '<span class="event-text">' + esc(item.title) + '</span>' +
-                  (done ? '<span class="tag tag--done tag--xs">✓</span>' : '') +
-                '</button>'
-              }).join('')
-            : '<span class="empty-inline">—</span>'
-          return '<div class="weekday' + (day.isToday ? ' weekday--today' : '') + (day.isPast ? ' weekday--past' : '') + '">' +
-            '<div class="weekday__date">' +
-              '<span class="weekday__main">' + esc(monthDay(day.date)) + (day.isToday ? '<span class="today-dot">今</span>' : '') + '</span>' +
-              '<span class="weekday__sub">' + esc(weekdayOf(day.date)) + '</span>' +
-            '</div>' +
-            '<div class="week-events">' + evHtml + '</div>' +
-          '</div>'
-        }).join('')
-        return '<div class="card week-card"><div class="week-list">' + rows + '</div></div>'
-      }
-
-      function renderRestMonth(rest) {
-        var items = asArray(rest && rest.importantItems)
-        var list = ''
-        if (!rest || !rest.start) {
-          list = '<p class="empty-inline">本周已覆盖到本月末，无额外余下日期。</p>'
-        } else if (items.length) {
-          list = '<div class="week-events" style="flex-direction:column;align-items:stretch">' + items.map(function (item) {
-            registerItem(item)
-            var done = item.completed === true
-            return '<button type="button" class="event-btn event-btn--full' + (done ? ' event-btn--done' : '') + '" title="' + esc(done ? item.title + '（' + completionLabel(item) + '）' : item.title) + '" data-open-item="' + esc(item.id) + '">' +
-              '<span class="dot ' + (done ? 'dot--done' : (item.importance === 'critical' ? 'dot--critical' : 'dot--important')) + '"></span>' +
-              '<span class="event-time">' + esc(monthDay(item.date)) + '</span>' +
-              '<span class="event-text">' + esc(item.title) + '</span>' +
-              (done ? '<span class="tag tag--done tag--xs">✓</span>' : '') +
-            '</button>'
-          }).join('') + '</div>'
-        } else {
-          list = '<p class="empty-inline">本月余下暂无重要事项。</p>'
-        }
-        return '<div class="card">' +
-          '<p class="month-stat">余下共 ' + esc(rest.totalCount || 0) + ' 项 · 重点 ' + esc(rest.importantCount || 0) + ' 项</p>' +
-          list +
-        '</div>'
-      }
-
-      function renderDates(dates) {
-        if (!dates.length) return '<div class="card"><p class="empty-inline">暂未登记生日或纪念日。告诉 Toby 后会自动出现在这里。</p></div>'
-        return '<div class="card"><ul class="dates-list">' + dates.map(function (entry) {
-          var badge = entry.kind === 'anniversary' ? '纪念日' : '生日'
-          var rel = entry.daysUntil === 0 ? '就是今天' : entry.daysUntil + ' 天后'
-          return '<li class="date-row"><div><span class="tag tag--rose" style="margin-right:5px">' + badge + '</span><strong>' + esc(entry.title) + '</strong></div><span class="sec-sub">' + esc(monthDay(entry.nextDate) + ' · ' + rel) + '</span></li>'
-        }).join('') + '</ul></div>'
-      }
-
-      function openDrawer(itemId) {
-        var item = state.itemsById[itemId]
-        if (!item) return
-        var f = item.flight
-        var flightBlock = ''
-        if (f) {
-          flightBlock = '<div class="card" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">' +
-            '<div class="kv"><span class="kv__label">航班 / 航司</span><span class="kv__val">' + esc(text(f.number, '未知') + ' · ' + text(f.airline, '未知')) + '</span></div>' +
-            '<div class="kv"><span class="kv__label">必须到机场</span><span class="kv__val kv__val--alert">' + esc(f.airportArriveBy ? formatTime(f.airportArriveBy, true) : '未知') + '</span></div>' +
-            '<div class="kv"><span class="kv__label">起飞</span><span class="kv__val">' + esc(f.departureAt ? formatTime(f.departureAt, true) : '未知') + '</span></div>' +
-            '<div class="kv"><span class="kv__label">计划到达</span><span class="kv__val kv__val--muted">' + esc(f.arrivalAt ? formatTime(f.arrivalAt, true) : '未知') + '</span></div>' +
-            '<div class="kv"><span class="kv__label">动态</span><span class="kv__val kv__val--muted">' + esc(text(f.statusLabel, '未知')) + '</span></div>' +
-            '<div class="kv"><span class="kv__label">登机口 / 柜台</span><span class="kv__val kv__val--muted">' + esc(text(f.gate, '未知') + ' · ' + text(f.checkInCounter, '未知')) + '</span></div>' +
-          '</div>'
-        }
-        var notesBlock = asArray(item.notes).length
-          ? '<div><div class="drawer-sec-title">备注与要点</div><ul class="drawer-notes">' + item.notes.map(function (n) { return '<li>' + esc(n) + '</li>' }).join('') + '</ul></div>'
-          : ''
-        var gpxBlock = item.kind === 'hike'
-          ? '<div><div class="drawer-sec-title">附件与轨迹</div><div class="gpx-box">' + esc(item.routeMeta && item.routeMeta.gpxNote ? item.routeMeta.gpxNote : '暂未绑定 GPX 轨迹') + '</div></div>'
-          : ''
-        var chips = linkChips(item)
-        var linksBlock = chips ? '<div><div class="drawer-sec-title">材料与链接</div>' + chips + '</div>' : ''
-        drawerEl.innerHTML =
-          '<div class="drawer-panel">' +
-            '<div class="drawer-head">' +
-              '<button type="button" class="btn" data-close-drawer>← 返回</button>' +
-              '<button type="button" class="btn btn--ghost" aria-label="关闭" data-close-drawer>×</button>' +
-            '</div>' +
-            '<div class="drawer-body">' +
-              '<div>' +
-                '<div class="chips" style="margin-bottom:6px">' +
-                  (item.completed === true ? '<span class="tag tag--done">✓ ' + esc(completionLabel(item)) + '</span>' : (
-                    (item.importance === 'critical' ? '<span class="tag tag--crit">关键</span>' : (item.importance === 'important' ? '<span class="tag tag--warn">重点</span>' : '')) +
-                    (item.countdown && item.countdown.label ? '<span class="tag tag--teal">' + esc(item.countdown.label) + '</span>' : '')
-                  )) +
-                '</div>' +
-                '<h3 class="drawer-title">' + esc(item.title) + '</h3>' +
-                '<div class="card-meta" style="margin-top:6px"><span>' + esc(item.date + (item.endDate ? ' – ' + item.endDate : '') + (item.timeLabel ? ' ' + item.timeLabel : ' · 全天')) + '</span><span>' + esc(item.location || '地点：未知') + '</span></div>' +
-              '</div>' +
-              flightBlock + gpxBlock + notesBlock + linksBlock +
-              '<div class="drawer-source">来源：' + esc(text(item.source, '未知')) + ' · 只读镜像</div>' +
-            '</div>' +
-          '</div>'
-        drawerEl.hidden = false
-      }
-
-      function updateActiveTocUi(id) {
-        state.activeSection = id
-        var hasGroups = state.payload && asArray(state.payload.groups).length > 0
-        var items = tocList(hasGroups)
-        var current = items.find(function (item) { return item.id === id }) || items[0]
-        var pill = app.querySelector('#tocCurrent')
-        if (pill && current) pill.textContent = current.short
-        Array.prototype.forEach.call(app.querySelectorAll('[data-toc-id]'), function (el) {
-          if (el.getAttribute('data-toc-id') === id) el.setAttribute('aria-current', 'location')
-          else el.removeAttribute('aria-current')
-        })
-      }
-
-      function scrollToSection(id, pushHash) {
-        var target = document.getElementById(id)
-        if (!target) return
-        state.tocLockUntil = Date.now() + 800
-        state.tocTargetId = id
-        updateActiveTocUi(id)
-        state.tocExpanded = false
-        var tocEl = document.getElementById('toc')
-        if (tocEl) tocEl.classList.remove('is-expanded')
-        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
-        if (pushHash && window.location.hash !== '#' + id) {
-          try { window.history.pushState({ twbSection: id }, '', '#' + id) } catch (e) {}
-        }
-      }
-
-      function attachScrollSpy(ids) {
+      function attachSpy(ids) {
         cleanupSpy()
         var resolve = function () {
-          if (Date.now() < state.tocLockUntil) return
-          var threshold = window.innerWidth >= 960 ? 64 : 108
-          var docH = document.documentElement.scrollHeight
-          var winH = window.innerHeight
-          var atBottom = docH > winH + 4 && (window.scrollY + winH >= docH - 4)
-          var current = null
-          if (atBottom) {
-            if (state.tocTargetId && ids.indexOf(state.tocTargetId) !== -1) {
-              var pinnedEl = document.getElementById(state.tocTargetId)
-              if (pinnedEl) {
-                var pr = pinnedEl.getBoundingClientRect()
-                if (pr.top < winH && pr.bottom > threshold) current = state.tocTargetId
-              }
-            }
-            if (!current) {
-              for (var j = ids.length - 1; j >= 0; j -= 1) {
-                var bottomEl = document.getElementById(ids[j])
-                if (!bottomEl) continue
-                var br = bottomEl.getBoundingClientRect()
-                if (br.top < winH && br.bottom > threshold) {
-                  current = ids[j]
-                  break
-                }
-              }
-            }
-          } else {
-            state.tocTargetId = null
-            for (var i = 0; i < ids.length; i += 1) {
-              var el = document.getElementById(ids[i])
-              if (!el) continue
-              if (el.getBoundingClientRect().top <= threshold + 12) current = ids[i]
-            }
+          var th = window.innerWidth >= 960 ? 64 : 108
+          var current = ids[0]
+          for (var i = 0; i < ids.length; i += 1) {
+            var el = document.getElementById(ids[i]); if (!el) continue
+            if (el.getBoundingClientRect().top <= th + 12) current = ids[i]
           }
-          if (!current) current = ids[0]
-          if (current !== state.activeSection) updateActiveTocUi(current)
+          state.activeSection = current
+          var curItem = tocItems().find(function (n) { return n.id === current })
+          var pill = document.getElementById('tocCurrent'); if (pill && curItem) pill.textContent = curItem.short
+          Array.prototype.forEach.call(app.querySelectorAll('[data-toc-id]'), function (a) {
+            if (a.getAttribute('data-toc-id') === current) a.setAttribute('aria-current', 'location')
+            else a.removeAttribute('aria-current')
+          })
         }
-        var observer = null
+        var obs = null
         if (typeof window.IntersectionObserver !== 'undefined') {
-          observer = new window.IntersectionObserver(resolve, {
-            rootMargin: '-15% 0px -65% 0px',
-            threshold: [0, 0.25, 0.6],
-          })
-          ids.forEach(function (id) {
-            var el = document.getElementById(id)
-            if (el) observer.observe(el)
-          })
+          obs = new window.IntersectionObserver(resolve, { rootMargin: '-15% 0px -65% 0px', threshold: [0, 0.25, 0.6] })
+          ids.forEach(function (id) { var el = document.getElementById(id); if (el) obs.observe(el) })
         }
         window.addEventListener('scroll', resolve, { passive: true })
-        resolve()
-        state.spyCleanup = function () {
-          if (observer) observer.disconnect()
-          window.removeEventListener('scroll', resolve)
+        state.spyCleanup = function () { if (obs) obs.disconnect(); window.removeEventListener('scroll', resolve) }
+      }
+
+      function renderFlight(item) {
+        state.itemsById[item.id] = item
+        var f = item.flight || {}
+        return '<article class="flight-card"><div class="flight-top"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="code-pill">' + esc(text(f.number, 'FLIGHT')) + '</span><button type="button" class="card-btn" data-open-item="' + esc(item.id) + '">' + esc(item.title) + '</button>' + (item.groupTitle ? '<span class="grp-chip ' + grpCls(item.groupAccent) + '">' + esc(item.groupTitle) + '</span>' : '') + '</div><span class="countdown">' + esc(text(item.countdown && item.countdown.label, md(item.date))) + '</span></div>' +
+          '<div class="flight-mid"><div class="route-row"><div><div class="iata">' + esc(text(f.fromCode, '—')) + '</div><div class="city">' + esc(text([f.fromCity, f.fromTerminal].filter(Boolean).join(' '))) + '</div></div><div class="route-line"><span class="route-track"></span><span>✈</span><span class="route-track"></span></div><div style="text-align:right"><div class="iata">' + esc(text(f.toCode, '—')) + '</div><div class="city">' + esc(text([f.toCity, f.toTerminal].filter(Boolean).join(' '))) + '</div></div></div>' +
+          '<div class="flight-kv"><div class="kv"><span class="kv__label">必须到机场</span><span class="kv__val kv__val--alert">' + esc(f.airportArriveBy ? fmtTime(f.airportArriveBy, true) : '未知') + '</span></div><div class="kv"><span class="kv__label">起飞</span><span class="kv__val">' + esc(f.departureAt ? fmtTime(f.departureAt, true) : '未知') + '</span></div><div class="kv"><span class="kv__label">动态</span><span class="kv__val">' + esc(text(f.statusLabel, '未知')) + '</span></div><div class="kv"><span class="kv__label">登机口/柜台</span><span class="kv__val">' + esc(text(f.gate, '未知') + ' · ' + text(f.checkInCounter, '未知')) + '</span></div></div></div>' + linkChips(item) + '</article>'
+      }
+      function renderCrit(item) {
+        state.itemsById[item.id] = item
+        var done = item.completed === true
+        return '<article class="crit-card' + (done ? ' crit-card--done' : '') + '"><div class="crit-top"><button type="button" class="card-btn" data-open-item="' + esc(item.id) + '">' + esc(item.title) + '</button>' + (done ? '<span class="tag tag--done">✓ ' + esc(compLabel(item)) + '</span>' : '<span class="countdown countdown--teal">' + esc(text(item.countdown && item.countdown.label, md(item.date))) + '</span>') + '</div><div class="card-meta"><span>' + esc(md(item.date) + (item.timeLabel ? ' ' + item.timeLabel : ' · 全天')) + '</span>' + (item.groupTitle ? '<span class="grp-chip ' + grpCls(item.groupAccent) + '">' + esc(item.groupTitle) + '</span>' : '') + '</div>' + linkChips(item) + '</article>'
+      }
+      function renderTodo(t) {
+        var done = t.completed === true
+        return '<li class="todo' + (done ? ' is-done' : '') + '"><span class="todo__box" role="img" aria-label="' + (done ? '已完成' : '未完成') + '">' + (done ? '✓' : '') + '</span><div class="todo__body"><div class="todo__head"><span class="todo__title">' + esc(t.title) + '</span><div class="flags">' +
+          (t.timeLabel ? '<span class="tag tag--time">' + esc(t.timeLabel) + '</span>' : '') +
+          (t.olId ? '<span class="tag">' + esc(t.olId) + '</span>' : '') +
+          (t.groupTitle ? '<span class="grp-chip ' + grpCls(t.groupAccent) + '">' + esc(t.groupTitle) + '</span>' : '') +
+          (done ? '<span class="tag tag--done">' + esc(compLabel(t)) + '</span>' : (t.overdue ? '<span class="tag tag--warn">跨日待跟进</span>' : '')) +
+        '</div></div>' + (t.note ? '<div class="todo__note">' + esc(t.note) + '</div>' : '') + linkChips(t) + '</div></li>'
+      }
+
+      function renderPanorama(data) {
+        var critical = arr(data.criticalItems)
+        var flights = critical.filter(function (i) { return i && i.kind === 'flight' && i.flight })
+        var otherCrits = critical.filter(function (i) { return !(i && i.kind === 'flight' && i.flight) })
+        var todos = arr(data.todayTodos)
+        var ov = data.todayOverview || { schedules: [], dev: [] }
+        var n7 = data.next7Days || { days: [], totalItems: 0, categoryCounts: {} }
+        var n7c = n7.categoryCounts || {}
+        var rest = data.restOfMonth || { totalCount: 0, items: [], importantItems: [], monthTotalCount: 0, monthCategoryCounts: {} }
+        var mc = rest.monthCategoryCounts || {}
+        var groups = arr(data.groups)
+        var dev = data.dev || { counts: {}, upcoming: [] }
+        var dc = dev.counts || {}
+        var restList = arr(rest.importantItems).length ? arr(rest.importantItems) : arr(rest.items).slice(0, 4)
+        var todoDone = data.todoSummary ? data.todoSummary.completed : todos.filter(function (x) { return x.completed }).length
+        var todoTotal = data.todoSummary ? data.todoSummary.total : todos.length
+
+        var n7Html = arr(n7.days).map(function (day) {
+          var items = arr(day.items)
+          state.daysByDate[day.date] = items
+          var st = items.filter(function (i) { return catOf(i) !== 'dev' })
+          var dv = items.filter(function (i) { return catOf(i) === 'dev' })
+          var shownDv = dv.length > 2 ? dv.slice(0, 2) : dv
+          var extra = dv.length - shownDv.length
+          var rowBtns = st.map(function (i) {
+            state.itemsById[i.id] = i; var c = catOf(i)
+            return '<button type="button" class="ev-btn ev-btn--' + c + (i.completed ? ' ev-btn--done' : '') + '" data-open-item="' + esc(i.id) + '"><span class="dot dot--' + (i.completed ? 'done' : c) + '"></span>' + (i.timeLabel ? '<span class="ev-time">' + esc(i.timeLabel) + '</span>' : '') + '<span class="ev-text">' + esc(i.title) + '</span></button>'
+          }).concat(shownDv.map(function (i) {
+            state.itemsById[i.id] = i
+            return '<button type="button" class="ev-btn ev-btn--dev" data-open-item="' + esc(i.id) + '"><span class="dot dot--dev"></span><span class="ev-text">' + esc(i.title) + '</span></button>'
+          }))
+          if (extra > 0) rowBtns.push('<button type="button" class="ev-btn ev-btn--more" data-open-day="' + esc(day.date) + '">功能开发 +' + extra + '</button>')
+          return '<div class="n7-row"><button type="button" class="n7-date" data-open-day="' + esc(day.date) + '"><span>' + esc(md(day.date)) + (day.crossYear ? '<span class="cross-badge">' + esc(day.date.slice(0, 4)) + '</span>' : (day.crossMonth ? '<span class="cross-badge">跨月</span>' : '')) + '</span><span class="n7-sub">' + esc(wd(day.date)) + '</span></button><div class="events-row">' + (rowBtns.length ? rowBtns.join('') : '<span class="empty-inline">—</span>') + '</div></div>'
+        }).join('')
+
+        return '<div class="pano-grid"><div class="pano-col">' +
+          '<section id="sec-today" class="section sec-anchor"><div class="sec-head"><div class="sec-title-group"><h2>今日与重要置顶 · ' + esc(md(data.today)) + '</h2><span class="sec-sub">待办 ' + todoDone + ' / ' + todoTotal + '</span></div></div><div class="card">' +
+            (critical.length ? '<div class="crit-stack">' + flights.map(renderFlight).join('') + (otherCrits.length ? '<div class="crit-subgrid">' + otherCrits.map(renderCrit).join('') + '</div>' : '') + '</div>' : '') +
+            ((arr(ov.schedules).length || arr(ov.dev).length) ? '<div class="events-row">' + arr(ov.schedules).concat(arr(ov.dev)).map(function (i) {
+              state.itemsById[i.id] = i; var c = catOf(i)
+              return '<button type="button" class="ev-btn ev-btn--' + c + (i.completed ? ' ev-btn--done' : '') + '" data-open-item="' + esc(i.id) + '"><span class="dot dot--' + (i.completed ? 'done' : c) + '"></span>' + (i.timeLabel ? '<span class="ev-time">' + esc(i.timeLabel) + '</span>' : '') + '<span class="ev-text">' + esc(i.title) + '</span></button>'
+            }).join('') + '</div>' : '') +
+            (todos.length ? '<ul class="todos">' + todos.map(renderTodo).join('') + '</ul>' : '<p class="empty-inline">今天没有待办事项</p>') +
+          '</div></section>' +
+          '<section id="sec-dev" class="section sec-anchor"><div class="sec-head"><div class="sec-title-group"><h2>功能开发</h2><span class="sec-sub">E ' + (dc.total || 0) + ' · M ' + (dc.modules || 0) + ' · RQ ' + (dc.requirements || 0) + '</span></div><button type="button" class="btn btn--dev btn--sm" data-view="dev">全量功能开发 →</button></div><div class="card dev-card">' +
+            '<div class="dev-stats"><div class="dev-stat"><span class="n7-sub">Active</span><strong>' + (dc.active || 0) + '</strong></div><div class="dev-stat dev-stat--done"><span class="n7-sub">Stable</span><strong>' + (dc.stable || 0) + '</strong></div><div class="dev-stat"><span class="n7-sub">Merged/Retired</span><strong>' + ((dc.merged || 0) + (dc.paused || 0)) + '</strong></div></div>' +
+            '<div class="events-row" style="flex-direction:column;align-items:stretch">' + arr(dev.upcoming).slice(0, 3).map(function (exp) {
+              state.expsById[exp.id] = exp
+              return '<button type="button" class="ev-btn ev-btn--dev ev-btn--full" data-open-exp="' + esc(exp.id) + '"><span class="dot dot--dev"></span><span class="ev-time">' + esc(md(exp.reviewDate)) + '</span><span class="ev-text">' + esc(exp.id + ' · ' + exp.name) + '</span></button>'
+            }).join('') + '</div>' +
+          '</div></section>' +
+        '</div><div class="pano-col">' +
+          '<section id="sec-next7" class="section sec-anchor"><div class="sec-head"><div class="sec-title-group"><h2>接下来七天</h2><span class="sec-sub">' + esc(md(n7.start) + '–' + md(n7.end) + ' · 共 ' + (n7.totalItems || 0) + ' 项（日程 ' + (n7c.schedule || 0) + ' / 待办 ' + (n7c.todo || 0) + ' / 开发 ' + (n7c.dev || 0) + '）') + '</span></div></div><div class="card"><div class="n7-list">' + n7Html + '</div></div></section>' +
+          '<section id="sec-rest-month" class="section sec-anchor"><div class="sec-head"><div class="sec-title-group"><h2>本月剩余</h2><span class="sec-sub">' + esc(rest.start ? md(rest.start) + '–' + md(rest.end) + ' · 余下 ' + (rest.totalCount || 0) + ' 项' : '无额外剩余日期') + '</span></div></div><div class="card">' +
+            '<div class="sec-sub">整月共 ' + (rest.monthTotalCount || 0) + ' 项 · 日程 ' + (mc.schedule || 0) + ' · 待办 ' + (mc.todo || 0) + ' · 开发 ' + (mc.dev || 0) + '</div>' +
+            (restList.length ? '<div class="events-row" style="flex-direction:column;align-items:stretch">' + restList.map(function (i) {
+              state.itemsById[i.id] = i; var c = catOf(i)
+              return '<button type="button" class="ev-btn ev-btn--full ev-btn--' + c + '" data-open-item="' + esc(i.id) + '"><span class="dot dot--' + c + '"></span><span class="ev-time">' + esc(md(i.date)) + '</span><span class="ev-text">' + esc(i.title) + '</span></button>'
+            }).join('') + '</div>' : '<p class="empty-inline">' + (rest.start ? '本月剩余日期暂无登记事项。' : '接下来七天已覆盖至本月末。') + '</p>') +
+            groups.map(function (g) {
+              return '<div class="group-box"><div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap"><strong>' + esc(g.title) + '</strong><span class="grp-chip ' + grpCls(g.accent) + '">' + esc(md(g.startDate) + ' – ' + md(g.endDate)) + '</span></div>' + (g.nextCritical ? '<span class="n7-sub">下一节点：' + esc(g.nextCritical.title) + ' (' + esc(md(g.nextCritical.date)) + ')</span>' : '') + '</div>'
+            }).join('') +
+          '</div></section>' +
+        '</div></div>'
+      }
+
+      function renderDevView(data) {
+        var dev = data.dev || { experiments: { all: [], stable: [] }, modules: { items: [] }, requirements: { items: [] }, counts: {} }
+        var dc = dev.counts || {}
+        arr(dev.experiments && dev.experiments.all).forEach(function (e) { state.expsById[e.id] = e })
+        var exps = arr(dev.experiments && dev.experiments.all).filter(function (e) { return state.devFilter === 'all' || e.state === state.devFilter })
+        var bodyHtml = ''
+        if (state.devSubTab === 'stable') {
+          bodyHtml = '<div class="dev-grid">' + arr(dev.experiments && dev.experiments.stable).map(function (e) {
+            var sm = e.stableMeta || {}
+            return '<article class="dev-item dev-item--stable"><button type="button" class="card-btn" data-open-exp="' + esc(e.id) + '">' + esc(e.id + ' · ' + e.name) + '</button><div class="dev-kv"><span>升 stable</span><span>' + esc(sm.stableAt || '未记录') + '</span><span>为什么</span><span>' + esc(sm.why || '未记录') + '</span><span>证据摘要</span><span>' + esc(sm.evidence || '未记录') + '</span><span>原实验</span><span>' + esc(sm.originalId || '未记录') + '</span></div></article>'
+          }).join('') + '</div>'
+        } else if (state.devSubTab === 'modules') {
+          bodyHtml = '<div class="dev-grid">' + arr(dev.modules && dev.modules.items).map(function (m) {
+            return '<article class="dev-item"><strong>' + esc(m.id + ' · ' + m.name) + '</strong><span class="n7-sub">主空间：' + esc(m.primarySpace || '未记录') + '</span><span class="n7-sub">关联 E：' + esc(arr(m.eIds).join(', ') || '无') + '</span></article>'
+          }).join('') + '</div><div class="dev-grid">' + arr(dev.requirements && dev.requirements.items).map(function (r) {
+            return '<article class="dev-item"><strong>' + esc(r.id + ' · ' + (r.title || '')) + '</strong><span class="n7-sub">' + esc((r.moduleId || '未定') + ' · ' + (r.status || '未记录') + ' · ' + (r.priority || '未定')) + '</span><span class="n7-sub">' + esc(r.need || '') + '</span></article>'
+          }).join('') + '</div>'
+        } else {
+          bodyHtml = '<div class="filter-bar">' + [['all', '全部'], ['active', 'Active'], ['stable', 'Stable'], ['merged', 'Merged'], ['paused', 'Paused/Retired']].map(function (pair) {
+            return '<button type="button" class="filter-btn" data-dev-filter="' + pair[0] + '" aria-pressed="' + (state.devFilter === pair[0] ? 'true' : 'false') + '">' + pair[1] + '</button>'
+          }).join('') + '</div><div class="dev-grid">' + exps.map(function (e) {
+            return '<article class="dev-item' + (e.state === 'stable' ? ' dev-item--stable' : '') + '"><div style="display:flex;justify-content:space-between;gap:6px"><button type="button" class="card-btn" data-open-exp="' + esc(e.id) + '">' + esc(e.id + ' · ' + e.name) + '</button><span class="tag ' + (e.state === 'stable' ? 'tag--done' : 'tag--dev') + '">' + esc(e.statusText || e.state) + '</span></div>' + (e.hypothesis ? '<span class="n7-sub">' + esc(e.hypothesis) + '</span>' : '') + '</article>'
+          }).join('') + '</div>'
         }
+        return '<div class="card" style="margin-top:8px"><div class="sec-head"><h2>功能开发 · 只读派生</h2><span class="sec-sub">E ' + (dc.total || 0) + ' · M ' + (dc.modules || 0) + ' · RQ ' + (dc.requirements || 0) + '</span></div><div class="filter-bar">' +
+          [['all', '全量实验'], ['stable', 'Stable 归档'], ['modules', '模块与需求']].map(function (p) {
+            return '<button type="button" class="filter-btn" data-dev-sub="' + p[0] + '" aria-pressed="' + (state.devSubTab === p[0] ? 'true' : 'false') + '">' + p[1] + '</button>'
+          }).join('') + '</div>' + bodyHtml + '</div>'
       }
 
       function renderPayload(data) {
-        state.itemsById = {}
-        var yearStats = data.yearStats || {}
-        var tagline = text(data.tagline, 'BE PRO!')
-        var pct = Number(yearStats.progressPercent)
-        if (!Number.isFinite(pct)) pct = 0
-        pct = Math.max(0, Math.min(100, pct))
-        var todos = asArray(data.todayTodos)
-        var total = data.todoSummary && typeof data.todoSummary.total === 'number' ? data.todoSummary.total : todos.length
-        var completed = data.todoSummary && typeof data.todoSummary.completed === 'number' ? data.todoSummary.completed : todos.filter(function (t) { return t && t.completed }).length
-        var critical = asArray(data.criticalItems)
-        var flights = critical.filter(function (item) { return item && item.kind === 'flight' && item.flight })
-        var otherCrits = critical.filter(function (item) { return !(item && item.kind === 'flight' && item.flight) })
-        var groups = asArray(data.groups)
-        var hasGroups = groups.length > 0
-        var week = data.thisWeek || {}
-        var rest = data.restOfMonth || {}
-        var dates = asArray(data.importantDates)
-        var errKeys = Object.keys(data.errors || {})
-        var navItems = tocList(hasGroups)
-        if (!navItems.some(function (n) { return n.id === state.activeSection })) {
-          state.activeSection = navItems[0].id
-        }
-        var currentNav = navItems.find(function (n) { return n.id === state.activeSection }) || navItems[0]
-
-        var pcNavHtml = navItems.map(function (n) {
-          return '<a href="#' + n.id + '" data-toc-id="' + n.id + '"' + (n.id === state.activeSection ? ' aria-current="location"' : '') + '>' + esc(n.short) + '</a>'
-        }).join('')
-        var mobileTocHtml = '<nav id="toc" class="toc' + (state.tocExpanded ? ' is-expanded' : '') + '" aria-label="页面目录">' +
-          '<span id="tocCurrent" class="toc__current">' + esc(currentNav.short) + '</span>' +
-          '<div class="toc__links">' + navItems.map(function (n) {
-            return '<a class="toc__link" href="#' + n.id + '" data-toc-id="' + n.id + '"' + (n.id === state.activeSection ? ' aria-current="location"' : '') + '>' + esc(n.label) + '</a>'
-          }).join('') + '</div>' +
-          '<button type="button" class="toc__toggle" data-action="toggle-toc" aria-expanded="' + (state.tocExpanded ? 'true' : 'false') + '" aria-label="展开或收起目录">' + (state.tocExpanded ? '▴' : '▾') + '</button>' +
-        '</nav>'
+        state.itemsById = {}; state.daysByDate = {}; state.expsById = {}
+        var ys = data.yearStats || {}
+        var pct = Math.max(0, Math.min(100, Number(ys.progressPercent) || 0))
+        var navs = tocItems()
+        var dc = (data.dev && data.dev.counts) || {}
+        var pcNav = state.view === 'panorama' ? '<nav class="pc-nav">' + navs.map(function (n) { return '<a href="#' + n.id + '" data-toc-id="' + n.id + '"' + (n.id === state.activeSection ? ' aria-current="location"' : '') + '>' + esc(n.short) + '</a>' }).join('') + '</nav>' : ''
+        var mobileToc = state.view === 'panorama' ? '<nav id="toc" class="toc' + (state.tocExpanded ? ' is-expanded' : '') + '"><span id="tocCurrent" class="toc__current">' + esc(navs[0].short) + '</span><div class="toc__links">' + navs.map(function (n) { return '<a class="toc__link" href="#' + n.id + '" data-toc-id="' + n.id + '">' + esc(n.label) + '</a>' }).join('') + '</div><button type="button" class="toc__toggle" data-action="toggle-toc">' + (state.tocExpanded ? '▴' : '▾') + '</button></nav>' : ''
 
         app.innerHTML =
-          '<header class="topbar">' +
-            '<div class="brand"><span class="brand__mark" aria-hidden="true">T</span><span class="brand__name">Toby 工作台</span><span class="readonly">只读镜像</span></div>' +
-            '<nav class="pc-nav" aria-label="章节导航">' + pcNavHtml + '</nav>' +
-            '<div class="topbar__right">' +
-              '<span class="snap-time">更新 ' + esc(formatTime(data.generatedAt, true) || '—') + '</span>' +
-              '<button class="btn btn--icon" type="button" data-action="refresh" aria-label="刷新镜像数据" title="刷新镜像数据">↻</button>' +
-            '</div>' +
-          '</header>' +
-          mobileTocHtml +
-          '<section class="hero" aria-label="座右铭与今年进度">' +
-            '<div class="hero__left"><span class="hero__focus">FOCUS</span><p class="tagline' + (tagline.length > 22 ? ' tagline--long' : '') + '">' + esc(tagline) + '</p></div>' +
-            '<div class="year">' +
-              '<div class="year__main"><span class="year__prefix">今年还剩</span><span class="year__num">' + esc(Number.isFinite(Number(yearStats.daysRemaining)) ? yearStats.daysRemaining : '—') + '</span><span class="year__unit">天</span></div>' +
-              '<div class="progress" aria-hidden="true"><span style="width:' + pct.toFixed(1) + '%"></span></div>' +
-              '<span class="year__meta">' + esc((yearStats.year || '') + ' · 第 ' + (yearStats.dayOfYear || '—') + '/' + (yearStats.daysInYear || '—') + ' 天') + '</span>' +
-            '</div>' +
-          '</section>' +
-          (errKeys.length ? '<div class="warning" role="status">部分来源暂时未读到（' + esc(errKeys.join(' / ')) + '），其余照常显示。</div>' : '') +
-          '<div class="bento-top">' +
-            '<section id="sec-critical" class="section sec-anchor" aria-labelledby="critTitle">' +
-              '<div class="sec-head"><div class="sec-title-group"><h2 id="critTitle">最关键事项</h2><span class="sec-sub">' + esc(criticalSummaryText(critical)) + '</span></div></div>' +
-              '<div class="crit-stack">' +
-                flights.map(renderFlightCard).join('') +
-                (otherCrits.length ? '<div class="crit-subgrid">' + otherCrits.map(renderCriticalCard).join('') + '</div>' : '') +
-              '</div>' +
-            '</section>' +
-            '<section id="sec-todos" class="section sec-anchor" aria-labelledby="todoTitle">' +
-              '<div class="sec-head"><div class="sec-title-group"><h2 id="todoTitle">今日待办</h2><span class="sec-sub">已完成 ' + completed + ' / ' + total + '</span></div>' + (total > 0 && completed === total ? '<span class="tag tag--done">已全部完成</span>' : '') + '</div>' +
-              '<div class="card">' +
-                (todos.length ? '<ul class="todos">' + todos.map(renderTodo).join('') + '</ul>' : '<p class="empty-inline">今天没有待办事项。</p>') +
-              '</div>' +
-            '</section>' +
-          '</div>' +
-          '<div class="bento-bottom' + (hasGroups ? '' : ' bento-bottom--noGroups') + '">' +
-            (hasGroups
-              ? '<section id="sec-groups" class="section sec-anchor" aria-labelledby="grpTitle"><div class="sec-head"><div class="sec-title-group"><h2 id="grpTitle">重要事项组</h2><span class="sec-sub">' + groups.length + ' 组</span></div></div>' + groups.map(renderGroup).join('') + '</section>'
-              : '') +
-            '<section id="sec-week" class="section sec-anchor" aria-labelledby="weekTitle">' +
-              '<div class="sec-head"><div class="sec-title-group"><h2 id="weekTitle">本周详列</h2><span class="sec-sub">' + esc(monthDay(week.start) + '–' + monthDay(week.end) + ' · ' + (week.totalItems || 0) + ' 项') + '</span></div></div>' +
-              renderWeek(week) +
-            '</section>' +
-            '<div class="side-stack">' +
-              '<section id="sec-month" class="section sec-anchor" aria-labelledby="monthTitle">' +
-                '<div class="sec-head"><h2 id="monthTitle">本月余下重点</h2><span class="sec-sub">整月 ' + esc(rest.monthTotalCount || 0) + ' 项 · 重点 ' + esc(rest.monthImportantCount || 0) + '</span></div>' +
-                renderRestMonth(rest) +
-              '</section>' +
-              '<section id="sec-dates" class="section sec-anchor" aria-labelledby="datesTitle">' +
-                '<div class="sec-head"><h2 id="datesTitle">生日与纪念日</h2><span class="sec-sub">' + dates.length + ' 个</span></div>' +
-                renderDates(dates) +
-              '</section>' +
-            '</div>' +
-          '</div>' +
-          '<footer class="footer">' +
-            '<span>只读镜像 · 加密投影自本机 DSH 工作台 v4 · 每 30 秒自动检查更新</span>' +
-            '<span><button class="textbtn" type="button" data-action="forget">忘了这台设备</button> · 密文公开存放，口令仅存本机</span>' +
-          '</footer>'
+          '<header class="topbar"><div class="brand"><span class="brand__mark" aria-hidden="true">T</span><span class="brand__name">Toby 工作台</span><span class="readonly">v4.4 · 只读镜像</span></div>' +
+            '<div class="seg-nav"><button type="button" class="seg-btn" data-view="panorama" aria-selected="' + (state.view === 'panorama') + '">全景</button><button type="button" class="seg-btn" data-view="dev" aria-selected="' + (state.view === 'dev') + '">功能开发' + (dc.total ? '<span class="seg-count">' + dc.total + '</span>' : '') + '</button></div>' +
+            pcNav +
+            '<div class="topbar__right"><span class="snap-time">更新 ' + esc(fmtTime(data.generatedAt, true) || '—') + '</span><button class="btn btn--icon" type="button" data-action="refresh" aria-label="刷新镜像数据">↻</button></div>' +
+          '</header>' + mobileToc +
+          '<section class="hero"><div class="hero__left"><span class="hero__focus">FOCUS</span><p class="tagline">' + esc(text(data.tagline, 'BE PRO!')) + '</p></div><div class="hero__right"><div class="cat-legend"><span class="cat-pill cat-pill--schedule">日程</span><span class="cat-pill cat-pill--todo">待办</span><span class="cat-pill cat-pill--dev">功能开发</span></div><div class="year"><span class="n7-sub">今年还剩</span><span class="year__num">' + esc(ys.daysRemaining ?? '—') + '</span><span class="n7-sub">天</span><div class="progress"><span style="width:' + pct.toFixed(1) + '%"></span></div><span class="year__meta">' + esc((ys.year || '') + ' · 第 ' + (ys.dayOfYear || '—') + '/' + (ys.daysInYear || '—') + ' 天') + '</span></div></div></section>' +
+          (state.view === 'dev' ? renderDevView(data) : renderPanorama(data)) +
+          '<footer class="footer"><span>只读镜像 · 加密投影自本机 DSH 工作台 v4.4 · 每 30 秒自动检查更新</span><span><button class="textbtn" type="button" data-action="forget">忘了这台设备</button></span></footer>'
 
-        attachScrollSpy(navItems.map(function (n) { return n.id }))
+        if (state.view === 'panorama') attachSpy(navs.map(function (n) { return n.id }))
+        else cleanupSpy()
+      }
+
+      function openItemDrawer(id) {
+        var item = state.itemsById[id]; if (!item) return
+        var c = catOf(item)
+        drawerEl.innerHTML = '<div class="drawer-panel"><div class="drawer-head"><button type="button" class="btn" data-close-drawer>← 返回</button><button type="button" class="btn btn--ghost" data-close-drawer>×</button></div><div class="drawer-body"><div class="flags"><span class="cat-pill cat-pill--' + c + '">' + catLabel(c) + '</span>' + (item.groupTitle ? '<span class="grp-chip ' + grpCls(item.groupAccent) + '">' + esc(item.groupTitle) + '</span>' : '') + (item.completed ? '<span class="tag tag--done">✓ ' + esc(compLabel(item)) + '</span>' : '') + '</div><h3 class="drawer-title">' + esc(item.title) + '</h3><div class="card-meta"><span>' + esc(item.date + (item.timeLabel ? ' ' + item.timeLabel : ' · 全天')) + '</span></div>' +
+          (arr(item.notes).length ? '<div><div class="drawer-sec-title">备注</div><ul>' + item.notes.map(function (n) { return '<li>' + esc(n) + '</li>' }).join('') + '</ul></div>' : '') +
+          (item.detail ? '<div><div class="drawer-sec-title">详情</div><pre class="drawer-pre">' + esc(item.detail) + '</pre></div>' : '') +
+          linkChips(item) + '<div class="n7-sub">来源：' + esc(text(item.source, '未知')) + '</div></div></div>'
+        drawerEl.hidden = false
+      }
+      function openDayDrawer(date) {
+        var items = state.daysByDate[date] || []
+        drawerEl.innerHTML = '<div class="drawer-panel"><div class="drawer-head"><button type="button" class="btn" data-close-drawer>← 返回</button><button type="button" class="btn btn--ghost" data-close-drawer>×</button></div><div class="drawer-body"><h3 class="drawer-title">' + esc(date + ' · ' + wd(date)) + '</h3><div class="events-row" style="flex-direction:column;align-items:stretch">' +
+          items.map(function (i) { state.itemsById[i.id] = i; var c = catOf(i); return '<button type="button" class="ev-btn ev-btn--full ev-btn--' + c + '" data-open-item="' + esc(i.id) + '"><span class="cat-pill cat-pill--' + c + '">' + catLabel(c) + '</span><span class="ev-text">' + esc(i.title) + '</span></button>' }).join('') + '</div></div></div>'
+        drawerEl.hidden = false
+      }
+      function openExpDrawer(id) {
+        var e = state.expsById[id]; if (!e) return
+        var sm = e.stableMeta
+        drawerEl.innerHTML = '<div class="drawer-panel"><div class="drawer-head"><button type="button" class="btn" data-close-drawer>← 返回</button><button type="button" class="btn btn--ghost" data-close-drawer>×</button></div><div class="drawer-body"><div class="flags"><span class="cat-pill cat-pill--dev">功能开发</span><span class="tag ' + (e.state === 'stable' ? 'tag--done' : 'tag--dev') + '">' + esc(e.statusText || e.state) + '</span></div><h3 class="drawer-title">' + esc(e.id + ' · ' + e.name) + '</h3>' +
+          (sm ? '<div class="dev-kv"><span>升 stable</span><span>' + esc(sm.stableAt || '未记录') + '</span><span>为什么</span><span>' + esc(sm.why || '未记录') + '</span><span>证据摘要</span><span>' + esc(sm.evidence || '未记录') + '</span><span>原实验</span><span>' + esc(sm.originalId || '未记录') + '</span></div>' : '') +
+          (e.hypothesis ? '<div><div class="drawer-sec-title">想验证什么</div><div>' + esc(e.hypothesis) + '</div></div>' : '') +
+          (e.detail ? '<div><div class="drawer-sec-title">详情记录</div><pre class="drawer-pre">' + esc(e.detail) + '</pre></div>' : '') + '</div></div>'
+        drawerEl.hidden = false
       }
 
       async function checkForUpdate(manual) {
@@ -1512,195 +570,72 @@
         var btn = app.querySelector('[data-action="refresh"]')
         if (btn) { btn.disabled = true; if (manual) btn.classList.add('is-spinning') }
         try {
-          var envelope = await fetchEnvelope()
-          if (state.envelope && envelope.revision === state.envelope.revision) {
-            if (manual) showToast('已是最新')
-            return
-          }
-          var payload = await decryptEnvelope(envelope, state.password)
-          state.envelope = envelope
-          state.payload = payload
-          var scroll = window.scrollY
-          renderPayload(payload)
-          window.scrollTo(0, scroll)
+          var env = await fetchEnvelope()
+          if (state.envelope && env.revision === state.envelope.revision) { if (manual) showToast('已是最新'); return }
+          var p = await decryptEnvelope(env, state.password)
+          state.envelope = env; state.payload = p
+          var y = window.scrollY; renderPayload(p); window.scrollTo(0, y)
           if (manual) showToast('已同步最新数据')
-        } catch (error) {
-          if (error && error.name === 'UnlockError') {
-            state.password = null; state.envelope = null; state.payload = null; setStored('')
-            showGate('口令或数据已更新，请重新输入。', true)
-            return
-          }
-          if (manual) showToast('刷新失败，仍显示上次数据')
+        } catch (err) {
+          if (err && err.name === 'UnlockError') { state.password = null; setStored(''); showGate('口令或数据已更新，请重新输入。', true) }
         } finally {
           state.refreshing = false
-          var reset = app.querySelector('[data-action="refresh"]')
-          if (reset) { reset.disabled = false; reset.classList.remove('is-spinning') }
+          var r = app.querySelector('[data-action="refresh"]'); if (r) { r.disabled = false; r.classList.remove('is-spinning') }
         }
       }
-
-      function stopPolling() {
-        if (state.pollTimer) window.clearInterval(state.pollTimer)
-        state.pollTimer = null
-      }
-      function startPolling() {
-        stopPolling()
-        state.pollTimer = window.setInterval(function () {
-          if (document.visibilityState !== 'hidden') checkForUpdate(false)
-        }, 30000)
-      }
-
-      function unlockWithEnvelope(envelope, password) {
-        state.password = password
-        state.envelope = envelope
-        state.payload = null
-        return decryptEnvelope(envelope, password).then(function (payload) {
-          hideGate()
-          state.payload = payload
-          renderPayload(payload)
-          startPolling()
-          var hashId = (window.location.hash || '').replace(/^#/, '')
-          if (hashId.indexOf('sec-') === 0 && document.getElementById(hashId)) {
-            scrollToSection(hashId, false)
-          } else {
-            window.scrollTo(0, 0)
-          }
-        })
-      }
+      function startPolling() { stopPolling(); state.pollTimer = window.setInterval(function () { if (document.visibilityState !== 'hidden') checkForUpdate(false) }, 30000) }
 
       form.addEventListener('submit', async function (event) {
         event.preventDefault()
-        var password = input.value.trim()
-        if (!password) { setGateMessage('先输入口令。', true); return }
-        unlockButton.disabled = true
-        unlockButton.textContent = '正在本地解锁…'
-        setGateMessage('', false)
+        var pw = input.value.trim(); if (!pw) { setGateMessage('先输入口令。', true); return }
+        unlockButton.disabled = true; unlockButton.textContent = '正在本地解锁…'
         try {
-          var envelope = await fetchEnvelope()
-          await unlockWithEnvelope(envelope, password)
-          setStored(password)
-          input.value = ''
-        } catch (error) {
-          state.password = null; state.envelope = null; state.payload = null
-          gate.hidden = false; app.hidden = true; app.innerHTML = ''
-          setGateMessage(
-            error && error.name === 'UnlockError'
-              ? '口令不对，或数据已更新。再试一次。'
-              : (error && error.name === 'FormatError' ? '镜像数据格式不对，或浏览器版本太旧。' : '网络开小差了，稍后再试。'),
-            true
-          )
-          unlockButton.disabled = false
-          unlockButton.textContent = '解锁镜像'
+          var env = await fetchEnvelope(); var p = await decryptEnvelope(env, pw)
+          state.password = pw; state.envelope = env; state.payload = p; setStored(pw); input.value = ''
+          hideGate(); renderPayload(p); startPolling(); window.scrollTo(0, 0)
+        } catch (err) {
+          setGateMessage(err && err.name === 'UnlockError' ? '口令不对，或数据已更新。' : '网络开小差了。', true)
+          unlockButton.disabled = false; unlockButton.textContent = '解锁镜像'
         }
       })
 
-      app.addEventListener('click', function (event) {
-        var tocLink = event.target.closest ? event.target.closest('[data-toc-id]') : null
-        if (tocLink) {
-          event.preventDefault()
-          scrollToSection(tocLink.getAttribute('data-toc-id'), true)
-          return
-        }
-        var openItemBtn = event.target.closest ? event.target.closest('[data-open-item]') : null
-        if (openItemBtn) {
-          openDrawer(openItemBtn.getAttribute('data-open-item'))
-          return
-        }
-        var groupToggle = event.target.closest ? event.target.closest('[data-toggle-group]') : null
-        if (groupToggle && state.payload) {
-          var gid = groupToggle.getAttribute('data-toggle-group')
-          state.groupsExpanded[gid] = !state.groupsExpanded[gid]
-          var y = window.scrollY
-          renderPayload(state.payload)
-          window.scrollTo(0, y)
-          return
-        }
-        var target = event.target.closest ? event.target.closest('[data-action]') : null
-        if (!target) return
-        var action = target.getAttribute('data-action')
-        if (action === 'refresh') { checkForUpdate(true); return }
-        if (action === 'toggle-toc') {
-          state.tocExpanded = !state.tocExpanded
-          var tocEl = document.getElementById('toc')
-          if (tocEl) tocEl.classList.toggle('is-expanded', state.tocExpanded)
-          target.setAttribute('aria-expanded', state.tocExpanded ? 'true' : 'false')
-          target.textContent = state.tocExpanded ? '▴' : '▾'
-          return
-        }
-        if (action === 'forget') {
-          setStored('')
-          state.password = null; state.envelope = null; state.payload = null
-          showGate('已忘了这台设备，下次需要重新输入口令。', false)
-          input.value = ''
-          window.scrollTo(0, 0)
-        }
+      app.addEventListener('click', function (ev) {
+        var viewBtn = ev.target.closest ? ev.target.closest('[data-view]') : null
+        if (viewBtn && state.payload) { state.view = viewBtn.getAttribute('data-view'); renderPayload(state.payload); window.scrollTo(0, 0); return }
+        var subBtn = ev.target.closest ? ev.target.closest('[data-dev-sub]') : null
+        if (subBtn && state.payload) { state.devSubTab = subBtn.getAttribute('data-dev-sub'); renderPayload(state.payload); return }
+        var fBtn = ev.target.closest ? ev.target.closest('[data-dev-filter]') : null
+        if (fBtn && state.payload) { state.devFilter = fBtn.getAttribute('data-dev-filter'); renderPayload(state.payload); return }
+        var oi = ev.target.closest ? ev.target.closest('[data-open-item]') : null
+        if (oi) { openItemDrawer(oi.getAttribute('data-open-item')); return }
+        var od = ev.target.closest ? ev.target.closest('[data-open-day]') : null
+        if (od) { openDayDrawer(od.getAttribute('data-open-day')); return }
+        var oe = ev.target.closest ? ev.target.closest('[data-open-exp]') : null
+        if (oe) { openExpDrawer(oe.getAttribute('data-open-exp')); return }
+        var tl = ev.target.closest ? ev.target.closest('[data-toc-id]') : null
+        if (tl) { ev.preventDefault(); var el = document.getElementById(tl.getAttribute('data-toc-id')); if (el) el.scrollIntoView({ behavior: 'smooth' }); return }
+        var act = ev.target.closest ? ev.target.closest('[data-action]') : null
+        if (!act) return
+        var a = act.getAttribute('data-action')
+        if (a === 'refresh') checkForUpdate(true)
+        else if (a === 'toggle-toc') { state.tocExpanded = !state.tocExpanded; var tc = document.getElementById('toc'); if (tc) tc.classList.toggle('is-expanded', state.tocExpanded) }
+        else if (a === 'forget') { setStored(''); state.password = null; showGate('已忘了这台设备，下次需要重新输入口令。', false) }
       })
-
-      drawerEl.addEventListener('click', function (event) {
-        if (event.target === drawerEl || (event.target.closest && event.target.closest('[data-close-drawer]'))) {
-          closeDrawer()
-        }
+      drawerEl.addEventListener('click', function (ev) {
+        if (ev.target === drawerEl || (ev.target.closest && ev.target.closest('[data-close-drawer]'))) { closeDrawer(); return }
+        var oi = ev.target.closest ? ev.target.closest('[data-open-item]') : null
+        if (oi) openItemDrawer(oi.getAttribute('data-open-item'))
       })
-      window.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && !drawerEl.hidden) closeDrawer()
-      })
-
-      document.addEventListener('visibilitychange', function () {
-        if (document.visibilityState !== 'hidden' && state.password) checkForUpdate(false)
-      })
-      window.addEventListener('focus', function () {
-        if (state.password) checkForUpdate(false)
-      })
-
-      function handleHashOrPop() {
-        var h = window.location.hash || ''
-        if (h === '#forget') {
-          setStored('')
-          state.password = null; state.envelope = null; state.payload = null
-          showGate('这台设备已退出，下次需要重新输入口令。', false)
-          input.value = ''
-          try { window.history.replaceState(null, '', window.location.pathname + window.location.search) } catch (e) {}
-          return
-        }
-        var sectionId = h.replace(/^#/, '')
-        if (sectionId.indexOf('sec-') === 0 && state.payload && document.getElementById(sectionId)) {
-          scrollToSection(sectionId, false)
-        } else if (h === '' && state.payload) {
-          state.tocLockUntil = Date.now() + 500
-          state.tocTargetId = null
-          updateActiveTocUi('sec-critical')
-          window.scrollTo({ top: 0, behavior: 'auto' })
-        }
-      }
-      window.addEventListener('hashchange', handleHashOrPop)
-      window.addEventListener('popstate', handleHashOrPop)
+      window.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !drawerEl.hidden) closeDrawer() })
+      window.addEventListener('focus', function () { if (state.password) checkForUpdate(false) })
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState !== 'hidden' && state.password) checkForUpdate(false) })
 
       async function boot() {
-        if (!window.crypto || !window.crypto.subtle) {
-          showGate('这个浏览器不支持本地解密。请用新版 Safari 或 Chrome，并通过 HTTPS 打开。', true)
-          return
-        }
-        if (window.location.hash === '#forget') {
-          handleHashOrPop()
-          return
-        }
-        var saved = getStored()
-        if (!saved) { setGateMessage('', false); return }
-        unlockButton.disabled = true
-        unlockButton.textContent = '正在打开…'
-        setGateMessage('正在本地解锁…', false)
-        try {
-          var envelope = await fetchEnvelope()
-          await unlockWithEnvelope(envelope, saved)
-          setGateMessage('', false)
-        } catch (error) {
-          state.password = null; state.envelope = null; state.payload = null; setStored('')
-          gate.hidden = false; app.hidden = true; app.innerHTML = ''
-          setGateMessage(error && error.name === 'UnlockError' ? '口令或数据已更新，请重新输入。' : '暂时读不到镜像，稍后再试。', true)
-          unlockButton.disabled = false
-          unlockButton.textContent = '解锁镜像'
-        }
+        if (window.location.hash === '#forget') { setStored(''); showGate('这台设备已退出。', false); return }
+        var saved = getStored(); if (!saved) return
+        try { var env = await fetchEnvelope(); var p = await decryptEnvelope(env, saved); state.password = saved; state.envelope = env; state.payload = p; hideGate(); renderPayload(p); startPolling() }
+        catch (e) { setStored(''); showGate('口令或数据已更新，请重新输入。', true) }
       }
-
       boot()
     })()
   </script>
