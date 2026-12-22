@@ -360,6 +360,12 @@
       gap: 6px;
       min-width: 0;
     }
+    .flight-card--done {
+      border-color: rgba(34, 108, 76, 0.32);
+      border-left-color: var(--done);
+      background: var(--done-soft);
+    }
+    .flight-card--done .card-btn { color: var(--muted); text-decoration: line-through; }
     .flight-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
     .flight-id-row { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap; }
     .code-pill {
@@ -414,6 +420,12 @@
       min-width: 0;
     }
     .crit-card--hike { border-left-color: var(--accent); }
+    .crit-card--done {
+      border-color: rgba(34, 108, 76, 0.30);
+      border-left-color: var(--done);
+      background: var(--done-soft);
+    }
+    .crit-card--done .card-btn { color: var(--muted); text-decoration: line-through; }
     .crit-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 5px; flex-wrap: wrap; }
     .card-btn {
       appearance: none;
@@ -532,6 +544,7 @@
     .tag--crit { background: var(--critical-soft); color: var(--critical); }
     .tag--warn { background: var(--important-soft); color: var(--important); }
     .tag--done { background: var(--done-soft); color: var(--done); }
+    .tag--xs { height: 15px; padding: 0 5px; font-size: 9.5px; }
     .tag--teal { background: var(--accent-soft); color: var(--accent); }
     .tag--rose { background: var(--rose-soft); color: var(--rose); }
 
@@ -562,12 +575,14 @@
     }
     .milestone-date { font: 500 10px/1.3 var(--mono); color: var(--muted); white-space: nowrap; }
     .milestone-btn { font-size: 11.5px; font-weight: 560; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .milestone-btn--done { color: var(--muted); text-decoration: line-through; }
 
     .dot { display: inline-block; width: 6px; height: 6px; border-radius: 999px; flex: none; margin-right: 4px; background: var(--soft); }
     .dot--critical { background: var(--critical); }
     .dot--important { background: var(--important); }
     .dot--trip { background: var(--accent); }
     .dot--date { background: var(--rose); }
+    .dot--done { background: var(--done); }
 
     /* Week */
     .week-card { padding: 6px 8px; }
@@ -608,6 +623,8 @@
       max-width: 100%;
     }
     .event-btn:hover { border-color: var(--accent); }
+    .event-btn--done { background: var(--done-soft); border-color: rgba(34, 108, 76, 0.24); }
+    .event-btn--done .event-text { color: var(--muted); text-decoration: line-through; }
     .event-btn--full { display: flex; width: 100%; padding: 4px 7px; }
     .event-time { flex: none; font: 500 10px/1 var(--mono); color: var(--muted); }
     .event-text { min-width: 0; overflow-wrap: anywhere; flex: 1 1 auto; }
@@ -1053,22 +1070,43 @@
         return list
       }
 
+      function completionLabel(item) {
+        if (!item || item.completed !== true) return ''
+        if (item.completionSource === 'archive' || item.completedBy === 'archive') return '账本已完成'
+        if (item.completedBy === 'toby') return 'Toby 同步完成'
+        return '已完成'
+      }
+
+      function criticalSummaryText(list) {
+        var arr = asArray(list)
+        var total = arr.length
+        var done = arr.filter(function (item) { return item && item.completed === true }).length
+        var pending = total - done
+        if (done === 0) return total + ' 项'
+        if (pending === 0) return '共 ' + total + ' 项 · 已全部完成'
+        return pending + ' 项待办 · 已完成 ' + done + ' 项'
+      }
+
       function renderFlightCard(item) {
         registerItem(item)
         var f = item.flight || {}
+        var done = item.completed === true
         var arriveBy = f.airportArriveBy ? formatTime(f.airportArriveBy, true) : '未知'
         var depart = f.departureAt ? formatTime(f.departureAt, true) : '未知'
         var status = text(f.statusLabel, '未知')
         var gateCounter = text(f.gate, '未知') + ' · ' + text(f.checkInCounter, '未知')
         var updated = f.statusUpdatedAt ? formatTime(f.statusUpdatedAt, true) : ''
         var when = item.countdown && text(item.countdown.label) ? item.countdown.label : monthDay(item.date)
-        return '<article class="flight-card">' +
+        var badge = done
+          ? '<span class="tag tag--done">✓ ' + esc(completionLabel(item)) + '</span>'
+          : '<span class="countdown">' + esc(when) + '</span>'
+        return '<article class="flight-card' + (done ? ' flight-card--done' : '') + '">' +
           '<div class="flight-top">' +
             '<div class="flight-id-row">' +
               '<span class="code-pill">' + esc(text(f.number, 'FLIGHT')) + '</span>' +
               '<button type="button" class="card-btn" data-open-item="' + esc(item.id) + '">' + esc(text(item.title)) + '</button>' +
             '</div>' +
-            '<span class="countdown">' + esc(when) + '</span>' +
+            badge +
           '</div>' +
           '<div class="flight-mid">' +
             '<div class="route-row">' +
@@ -1094,6 +1132,7 @@
       function renderCriticalCard(item) {
         registerItem(item)
         var isHike = item.kind === 'hike'
+        var done = item.completed === true
         var when = item.countdown && text(item.countdown.label) ? item.countdown.label : monthDay(item.date)
         var meta = monthDay(item.date) + (item.timeLabel && !item.allDay ? ' ' + item.timeLabel : ' · 全天')
         var loc = item.location ? item.location : '地点：未知'
@@ -1104,10 +1143,13 @@
         } else if (asArray(item.notes).length) {
           extra = '<div class="card-note">' + esc(item.notes[0]) + '</div>'
         }
-        return '<article class="crit-card' + (isHike ? ' crit-card--hike' : '') + '">' +
+        var badge = done
+          ? '<span class="tag tag--done">✓ ' + esc(completionLabel(item)) + '</span>'
+          : '<span class="countdown' + (isHike ? ' countdown--teal' : '') + '">' + esc(when) + '</span>'
+        return '<article class="crit-card' + (isHike ? ' crit-card--hike' : '') + (done ? ' crit-card--done' : '') + '">' +
           '<div class="crit-top">' +
             '<button type="button" class="card-btn" data-open-item="' + esc(item.id) + '">' + esc(text(item.title)) + '</button>' +
-            '<span class="countdown' + (isHike ? ' countdown--teal' : '') + '">' + esc(when) + '</span>' +
+            badge +
           '</div>' +
           '<div class="card-meta"><span>' + esc(meta) + '</span><span>' + esc(loc) + '</span></div>' +
           extra +
@@ -1121,7 +1163,7 @@
         if (todo.olId) flags.push('<span class="tag">' + esc(todo.olId) + '</span>')
         if (!done && todo.importance === 'critical') flags.push('<span class="tag tag--crit">关键</span>')
         if (!done && todo.overdue) flags.push('<span class="tag tag--warn">跨日待跟进</span>')
-        if (done) flags.push('<span class="tag tag--done">' + (todo.completedBy === 'toby' ? 'Toby 同步完成' : '已完成') + '</span>')
+        if (done) flags.push('<span class="tag tag--done">' + esc(completionLabel(todo)) + '</span>')
         var cls = 'todo' + (done ? ' is-done' : '') + (!done && todo.importance === 'critical' ? ' todo--crit' : '')
         return '<li class="' + cls + '">' +
           '<span class="todo__box" role="img" aria-label="' + (done ? '已完成' : '未完成') + '">' + (done ? '✓' : '') + '</span>' +
@@ -1148,10 +1190,11 @@
         }
         var rows = shown.map(function (item) {
           registerItem(item)
-          var dotCls = item.importance === 'critical' ? 'dot--critical' : (item.importance === 'important' ? 'dot--important' : 'dot--trip')
+          var done = item.completed === true
+          var dotCls = done ? 'dot--done' : (item.importance === 'critical' ? 'dot--critical' : (item.importance === 'important' ? 'dot--important' : 'dot--trip'))
           return '<li class="milestone-row">' +
             '<span class="milestone-date">' + esc(monthDay(item.date) + (item.timeLabel ? ' ' + item.timeLabel : '')) + '</span>' +
-            '<button type="button" class="card-btn milestone-btn" title="' + esc(item.title) + '" data-open-item="' + esc(item.id) + '"><span class="dot ' + dotCls + '"></span>' + esc(item.title) + '</button>' +
+            '<button type="button" class="card-btn milestone-btn' + (done ? ' milestone-btn--done' : '') + '" title="' + esc(item.title) + '" data-open-item="' + esc(item.id) + '"><span class="dot ' + dotCls + '"></span>' + (done ? '<span class="tag tag--done tag--xs" style="margin-right:4px">✓</span>' : '') + esc(item.title) + '</button>' +
           '</li>'
         }).join('')
         var toggleBtn = items.length > 4
@@ -1176,11 +1219,14 @@
           var evHtml = items.length
             ? items.map(function (item) {
                 registerItem(item)
-                var dotCls = item.importance === 'critical' ? 'dot--critical' : (item.importance === 'important' ? 'dot--important' : (item.kind === 'birthday' || item.kind === 'anniversary' ? 'dot--date' : 'dot--trip'))
-                return '<button type="button" class="event-btn" title="' + esc(item.title) + '" data-open-item="' + esc(item.id) + '">' +
+                var done = item.completed === true
+                var dotCls = done ? 'dot--done' : (item.importance === 'critical' ? 'dot--critical' : (item.importance === 'important' ? 'dot--important' : (item.kind === 'birthday' || item.kind === 'anniversary' ? 'dot--date' : 'dot--trip')))
+                var titleAttr = done ? item.title + '（' + completionLabel(item) + '）' : item.title
+                return '<button type="button" class="event-btn' + (done ? ' event-btn--done' : '') + '" title="' + esc(titleAttr) + '" data-open-item="' + esc(item.id) + '">' +
                   '<span class="dot ' + dotCls + '"></span>' +
                   (item.timeLabel ? '<span class="event-time">' + esc(item.timeLabel) + '</span>' : '') +
                   '<span class="event-text">' + esc(item.title) + '</span>' +
+                  (done ? '<span class="tag tag--done tag--xs">✓</span>' : '') +
                 '</button>'
               }).join('')
             : '<span class="empty-inline">—</span>'
@@ -1203,10 +1249,12 @@
         } else if (items.length) {
           list = '<div class="week-events" style="flex-direction:column;align-items:stretch">' + items.map(function (item) {
             registerItem(item)
-            return '<button type="button" class="event-btn event-btn--full" title="' + esc(item.title) + '" data-open-item="' + esc(item.id) + '">' +
-              '<span class="dot ' + (item.importance === 'critical' ? 'dot--critical' : 'dot--important') + '"></span>' +
+            var done = item.completed === true
+            return '<button type="button" class="event-btn event-btn--full' + (done ? ' event-btn--done' : '') + '" title="' + esc(done ? item.title + '（' + completionLabel(item) + '）' : item.title) + '" data-open-item="' + esc(item.id) + '">' +
+              '<span class="dot ' + (done ? 'dot--done' : (item.importance === 'critical' ? 'dot--critical' : 'dot--important')) + '"></span>' +
               '<span class="event-time">' + esc(monthDay(item.date)) + '</span>' +
               '<span class="event-text">' + esc(item.title) + '</span>' +
+              (done ? '<span class="tag tag--done tag--xs">✓</span>' : '') +
             '</button>'
           }).join('') + '</div>'
         } else {
@@ -1259,8 +1307,10 @@
             '<div class="drawer-body">' +
               '<div>' +
                 '<div class="chips" style="margin-bottom:6px">' +
-                  (item.importance === 'critical' ? '<span class="tag tag--crit">关键</span>' : (item.importance === 'important' ? '<span class="tag tag--warn">重点</span>' : '')) +
-                  (item.countdown && item.countdown.label ? '<span class="tag tag--teal">' + esc(item.countdown.label) + '</span>' : '') +
+                  (item.completed === true ? '<span class="tag tag--done">✓ ' + esc(completionLabel(item)) + '</span>' : (
+                    (item.importance === 'critical' ? '<span class="tag tag--crit">关键</span>' : (item.importance === 'important' ? '<span class="tag tag--warn">重点</span>' : '')) +
+                    (item.countdown && item.countdown.label ? '<span class="tag tag--teal">' + esc(item.countdown.label) + '</span>' : '')
+                  )) +
                 '</div>' +
                 '<h3 class="drawer-title">' + esc(item.title) + '</h3>' +
                 '<div class="card-meta" style="margin-top:6px"><span>' + esc(item.date + (item.endDate ? ' – ' + item.endDate : '') + (item.timeLabel ? ' ' + item.timeLabel : ' · 全天')) + '</span><span>' + esc(item.location || '地点：未知') + '</span></div>' +
@@ -1416,7 +1466,7 @@
           (errKeys.length ? '<div class="warning" role="status">部分来源暂时未读到（' + esc(errKeys.join(' / ')) + '），其余照常显示。</div>' : '') +
           '<div class="bento-top">' +
             '<section id="sec-critical" class="section sec-anchor" aria-labelledby="critTitle">' +
-              '<div class="sec-head"><div class="sec-title-group"><h2 id="critTitle">最关键事项</h2><span class="sec-sub">' + critical.length + ' 项</span></div></div>' +
+              '<div class="sec-head"><div class="sec-title-group"><h2 id="critTitle">最关键事项</h2><span class="sec-sub">' + esc(criticalSummaryText(critical)) + '</span></div></div>' +
               '<div class="crit-stack">' +
                 flights.map(renderFlightCard).join('') +
                 (otherCrits.length ? '<div class="crit-subgrid">' + otherCrits.map(renderCriticalCard).join('') + '</div>' : '') +
@@ -1596,6 +1646,9 @@
 
       document.addEventListener('visibilitychange', function () {
         if (document.visibilityState !== 'hidden' && state.password) checkForUpdate(false)
+      })
+      window.addEventListener('focus', function () {
+        if (state.password) checkForUpdate(false)
       })
 
       function handleHashOrPop() {
